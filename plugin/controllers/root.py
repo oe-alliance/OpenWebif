@@ -21,9 +21,8 @@
 
 from os.path import exists
 
-from twisted.web import static, proxy
+from twisted.web import proxy, resource, static
 from Components.config import config
-from Components.Harddisk import harddiskmanager
 
 from .models.grab import GrabScreenshot
 from .base import BaseController
@@ -45,6 +44,29 @@ class CachedFile(static.File):
 	def render(self, request):
 		request.setHeader("Cache-Control", "public, max-age=86400")
 		return static.File.render(self, request)
+
+
+class PiconController(resource.Resource):
+	"""
+	Serves picons from the current picon path, which can change when a device is mounted
+	"""
+
+	def __init__(self):
+		resource.Resource.__init__(self)
+		self.piconPath = None
+		self.piconFile = None
+
+	def getChild(self, path, request):
+		piconPath = globalVars.piconPath
+		if not piconPath:
+			return resource.NoResource()
+		if piconPath != self.piconPath:
+			self.piconPath = piconPath
+			self.piconFile = static.File(toBinary(piconPath))
+		return self.piconFile.getChildWithDefault(path, request)
+
+	def render(self, request):
+		return resource.NoResource().render(request)
 
 
 class RootController(BaseController):
@@ -77,26 +99,12 @@ class RootController(BaseController):
 		self.putChild2("scripts", ScriptsController())
 		self.putChild2("wol", WOLClientController())
 		self.putChild2("wolsetup", WOLSetupController(session))
-		if globalVars.piconPath:
-			self.setPiconChild(globalVars.piconPath)
+		self.putChild2("picon", PiconController())
 		try:
 			from Plugins.Extensions.OpenWebif.controllers.NET import NetController
 			self.putChild2("net", NetController(session))
 		except:  # nosec # noqa: E722
 			pass
-		if globalVars.piconMode == 0:
-			try:
-				harddiskmanager.on_partition_list_change.append(self.onPartitionChange)
-			except:  # nosec # noqa: E722
-				pass
-
-	def onPartitionChange(self, why, part):
-		globalVars.refreshPiconPath()
-		if globalVars.piconPath:
-			self.setPiconChild(globalVars.piconPath)
-
-	def setPiconChild(self, pp):
-		self.putChild2("picon", static.File(toBinary(pp)))
 
 	# this function will be called before a page is loaded
 	def prePageLoad(self, request):

@@ -26,6 +26,7 @@ import sys
 
 from Components.Language import language
 from Components.config import config as comp_config
+from Components.Harddisk import harddiskmanager
 from Components.Network import iNetwork
 from Components.SystemInfo import BoxInfo
 from Tools.Directories import isPluginInstalled
@@ -196,6 +197,8 @@ class Globals:
 	def __init__(self):
 		self._piconMode = 0
 		self._piconPath = self._getPiconPath()
+		if self._piconMode == 0:
+			harddiskmanager.on_partition_list_change.append(self.onPartitionChange)
 		self._hasAutoTimer, self._hasAutoTimerChange, self._hasAutoTimerTest, self._atSearchTypes = self._getAutoTimer()
 		self._hasVPS = isPluginInstalled("vps")
 		self._hasSeries = isPluginInstalled("SeriesPlugin")
@@ -313,6 +316,9 @@ class Globals:
 
 	def refreshPiconPath(self):
 		self._piconPath = self._getPiconPath()
+
+	def onPartitionChange(self, why, part):
+		self.refreshPiconPath()
 
 	def _getAutoTimer(self):
 		def _getATSearchtypes():
