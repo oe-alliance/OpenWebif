@@ -279,6 +279,15 @@ class Globals:
 		except Exception:
 			pass
 
+		# Use the same picon folder as enigma2.
+		try:
+			from Components.Renderer.Picon import getDefaultPiconPath
+			path = getDefaultPiconPath()
+			if path and isdir(path):
+				return pathjoin(path, "")
+		except ImportError:
+			pass
+
 		# Alternative locations need to come first, as the default location always exists and needs to be the last resort
 		# Sort alternative locations in order of likelyness that they are non-rotational media:
 		# CF/MMC are always memory cards
