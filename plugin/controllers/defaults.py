@@ -271,11 +271,11 @@ class Globals:
 	def _getPiconPath(self):
 		try:
 			if comp_config.picon.mode.value:
-				path = getattr(comp_config.picon, f"set{comp_config.picon.openwebif.value}")
-				if exists(path):
+				path = getattr(comp_config.picon, f"set{comp_config.picon.openwebif.value}").path.value
+				if path and isdir(path):
 					# print(f"[OpenWebif] Current Picon Path : {path}")
 					self._piconMode = 1
-					return path
+					return pathjoin(path, "")
 		except Exception:
 			pass
 
