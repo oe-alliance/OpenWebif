@@ -46,9 +46,12 @@ try:
 	getPiconName = piconLocator.getPiconName
 except ImportError:
 	try:
-		from Components.Renderer.Picon import getPiconName
+		from Components.Renderer.Picon import getOpenWebifPiconName as getPiconName  # Uses the OpenWebif picon path in multi-path mode.
 	except ImportError:
-		getPiconName = None
+		try:
+			from Components.Renderer.Picon import getPiconName
+		except ImportError:
+			getPiconName = None
 
 
 def getServiceInfoString(info, what):
