@@ -1243,11 +1243,17 @@ def getPicon(sname, pp=None, defaultpicon=True):
 	PIC = "/picon/"
 	DEFAULTPIC = "/images/default_picon.png"
 
-	if pp is None:
+	defaultPath = pp is None
+	if defaultPath:
 		pp = globalVars.piconPath
 	if pp is not None:
 		if getPiconName is not None:  # use distro own picon resolver
-			return sname and (p := getPiconName(sname)) is not None and p.replace(pp, PIC) or (DEFAULTPIC if defaultpicon else None)
+			if not sname or not (p := getPiconName(sname)):
+				return DEFAULTPIC if defaultpicon else None
+			if defaultPath and not p.startswith(pp):  # enigma2 found the picon in another folder
+				globalVars.refreshPiconPath()
+				pp = globalVars.piconPath or pp
+			return p.replace(pp, PIC)
 
 		# remove URL part
 		if ("://" in sname) or ("%3a//" in sname) or ("%3A//" in sname):
