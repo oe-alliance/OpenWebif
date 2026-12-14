@@ -1,15 +1,23 @@
 # -*- coding: utf-8 -*-
+from time import localtime
+
 from Components.config import config
 
 from .. import _
 
+DAY_NAMES = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
 
-try:
-	AT_unit = config.plugins.autotimer.unit.value == "hour" and _("hour") or _("minute")
-except:  # nosec # noqa: E722
-	AT_unit = "hour"
 
-tstrings = {
+def getDayName(timestamp):
+	return _(DAY_NAMES[localtime(timestamp).tm_wday])
+
+
+def buildStrings():
+	try:
+		AT_unit = config.plugins.autotimer.unit.value == "hour" and _("hour") or _("minute")
+	except:  # nosec # noqa: E722
+		AT_unit = "hour"
+	return {
 	'mo': _("Mo"),
 	'tu': _("Tu"),
 	'we': _("We"),
@@ -597,4 +605,11 @@ tstrings = {
 	'show_description': _("Show description"),
 	'transcoding_mode': _("Transcoding Mode")
 
-}
+	}
+
+
+def __getattr__(name):  # Build tstrings on first access instead of at import time.
+	if name == "tstrings":
+		globals()["tstrings"] = buildStrings()
+		return globals()["tstrings"]
+	raise AttributeError(f"module {__name__!r} has no attribute {name!r}")

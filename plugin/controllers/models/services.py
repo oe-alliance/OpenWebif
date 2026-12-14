@@ -37,7 +37,7 @@ from Screens.InfoBar import InfoBar
 
 from .info import getOrbitalText, getOrb
 from ..utilities import parse_servicereference, SERVICE_TYPE_LOOKUP, NS_LOOKUP
-from ..i18n import _, tstrings
+from ..i18n import _, getDayName
 from ..defaults import STREAMRELAY, globalVars
 from .epg import EPG, convertGenre, convertRating, getIPTVLink, filterName, convertDesc, GetWithAlternative
 
@@ -1036,7 +1036,7 @@ def getSearchEpg(sstr, endtime=None, fulldesc=False, bouquetsonly=False, encode=
 				continue
 			ev = {}
 			ev['id'] = event[0]
-			ev['date'] = f"{tstrings['day_' + strftime('%w', localtime(event[1]))]} {strftime(_('%d.%m.%Y'), localtime(event[1]))}"
+			ev['date'] = f"{getDayName(event[1])} {strftime(_('%d.%m.%Y'), localtime(event[1]))}"
 			ev['begin_timestamp'] = event[1]
 			ev['begin'] = strftime("%H:%M", (localtime(event[1])))
 			ev['duration_sec'] = event[2]
@@ -1093,7 +1093,7 @@ def getSimilarEpg(ref, eventid, encode=False):
 		for event in events:
 			ev = {}
 			ev['id'] = event[0]
-			ev['date'] = f"{tstrings['day_' + strftime('%w', localtime(event[1]))]} {strftime(_('%d.%m.%Y'), localtime(event[1]))}"
+			ev['date'] = f"{getDayName(event[1])} {strftime(_('%d.%m.%Y'), localtime(event[1]))}"
 			ev['begin_timestamp'] = event[1]
 			ev['begin'] = strftime("%H:%M", (localtime(event[1])))
 			ev['duration_sec'] = event[2]

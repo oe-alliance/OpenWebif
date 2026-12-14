@@ -26,7 +26,7 @@ from time import localtime, strftime
 from enigma import eEPGCache, eServiceCenter, eServiceReference
 
 from ..utilities import debug, error, getGenreStringLong, toBinary, toString
-from ..i18n import _, tstrings
+from ..i18n import _, getDayName
 
 CASE_SENSITIVE_QUERY = 0
 CASE_INSENSITIVE_QUERY = 1
@@ -307,7 +307,7 @@ class EPG():
 		}
 
 		if event[1]:
-			ev["date"] = f"{tstrings['day_' + strftime('%w', localtime(event[1]))]} {strftime(_('%d.%m.%Y'), localtime(event[1]))}"
+			ev["date"] = f"{getDayName(event[1])} {strftime(_('%d.%m.%Y'), localtime(event[1]))}"
 			ev["begin"] = strftime("%H:%M", (localtime(event[1])))
 			ev["begin_timestamp"] = event[1]
 			ev["duration"] = int(event[2] / 60)

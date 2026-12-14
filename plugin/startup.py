@@ -1,6 +1,5 @@
 from functools import partial
 from importlib import import_module
-from twisted.internet.threads import deferToThread
 
 from .controllers.defaults import globalVars
 from . import _  # noqa: F401 - Initialize language callbacks on the GUI thread.
@@ -28,9 +27,8 @@ class WebServerStartup:
 				self.initialize()
 			else:
 				prefix = f"{__package__}.controllers"
-				steps = [partial(deferToThread, import_module, f"{prefix}.i18n")]
 				# E2-dependent modules stay on the GUI thread, with event processing between imports.
-				steps.extend(partial(import_module, f"{prefix}.{x}") for x in ("models.info", "base", "web", "root"))
+				steps = [partial(import_module, f"{prefix}.{x}") for x in ("models.info", "base", "web", "root")]
 				steps.append(self.initialize)
 				startupTasks.add("OpenWebif", steps)
 
