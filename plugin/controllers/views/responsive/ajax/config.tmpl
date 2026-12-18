@@ -3,7 +3,7 @@
 #def select($config)
 <div class="row clearfix">
 	<div class="col-xs-5 align-right" style="padding-top:8px">
-		<label>$config.description</label>
+		<label#if $config.indent then ' style="font-weight: normal; opacity: 0.85;"' else ''#>#if $config.indent then '&rsaquo; ' * $config.indent else ''#$config.description</label>
 	</div>
 	<div class="col-xs-5">
 		<select class="form-control show-tick" id="$config.path" data-config-type="select" onchange="updateConfig('$config.path', this.value, '$key');">
@@ -22,7 +22,7 @@
 #def checkbox($config)
 <div class="row clearfix">
 	<div class="col-xs-5 align-right" style="padding-top:8px">
-		<label>$config.description</label>
+		<label#if $config.indent then ' style="font-weight: normal; opacity: 0.85;"' else ''#>#if $config.indent then '&rsaquo; ' * $config.indent else ''#$config.description</label>
 	</div>
 	<div class="col-xs-5">
 		<div class="switch switch-col-indigo">
@@ -46,7 +46,7 @@
 #def multicheckbox($config)
 <div class="row clearfix">
 	<div class="col-xs-5 align-right" style="padding-top:8px">
-		<label>$config.description</label>
+		<label#if $config.indent then ' style="font-weight: normal; opacity: 0.85;"' else ''#>#if $config.indent then '&rsaquo; ' * $config.indent else ''#$config.description</label>
 	</div>
 	<div class="col-xs-5">
 	#for $choice in $config.data.choices
@@ -64,7 +64,7 @@
 #def number($config)
 <div class="row clearfix">
 	<div class="col-xs-5 align-right" style="padding-top:8px">
-		<label>$config.description</label>
+		<label#if $config.indent then ' style="font-weight: normal; opacity: 0.85;"' else ''#>#if $config.indent then '&rsaquo; ' * $config.indent else ''#$config.description</label>
 	</div>
 	<div class="col-xs-5">
 		<div class="form-line">
@@ -77,7 +77,7 @@
 #def text($config)
 <div class="row clearfix">
 	<div class="col-xs-5 align-right" style="padding-top:8px">
-		<label>$config.description</label>
+		<label#if $config.indent then ' style="font-weight: normal; opacity: 0.85;"' else ''#>#if $config.indent then '&rsaquo; ' * $config.indent else ''#$config.description</label>
 	</div>
 	<div class="col-xs-5">
 		<div class="form-line">
@@ -87,10 +87,18 @@
 </div>
 #end def
 
+#def heading($config)
+<div class="row clearfix">
+	<div class="col-xs-12">
+		<h5 class="m-t-20 p-b-5" style="border-bottom: 1px solid #ddd;">$config.description</h5>
+	</div>
+</div>
+#end def
+
 #def password($config)
 <div class="row clearfix">
 	<div class="col-xs-5 align-right" style="padding-top:8px">
-		<label>$config.description</label>
+		<label#if $config.indent then ' style="font-weight: normal; opacity: 0.85;"' else ''#>#if $config.indent then '&rsaquo; ' * $config.indent else ''#$config.description</label>
 	</div>
 	<div class="col-xs-5">
 		<div class="form-line">
@@ -121,6 +129,8 @@
 				$password($config)
 			#elif $config.data.type == "slider"
 				$number($config)
+			#elif $config.data.type == "heading"
+				$heading($config)
 			#end if
 		#end for
 	</div>

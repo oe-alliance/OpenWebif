@@ -1,7 +1,7 @@
 #from Plugins.Extensions.OpenWebif.controllers.i18n import tstrings
 #def select($config)
 <tr>
-<td>$config.description</td>
+<td#if $config.indent then ' style="padding-left: %dpx;"' % ($config.indent * 20 + 4) else ''#>$config.description</td>
 <td>
 	<select id="$config.path" data-config-type="select" onchange="updateConfig('$config.path', this.value, '$key');">
 		#for $choice in $config.data.choices
@@ -18,7 +18,7 @@
 
 #def checkbox($config)
 <tr>
-<td>$config.description</td>
+<td#if $config.indent then ' style="padding-left: %dpx;"' % ($config.indent * 20 + 4) else ''#>$config.description</td>
 <td>
 	#if $config.data.current
 		<input type="checkbox" id="$config.path" data-config-type="checkbox" checked="true" onclick="updateConfig('$config.path', this.checked, '$key');" />
@@ -31,7 +31,7 @@
 
 #def multicheckbox($config)
 <tr>
-<td>$config.description</td>
+<td#if $config.indent then ' style="padding-left: %dpx;"' % ($config.indent * 20 + 4) else ''#>$config.description</td>
 <td>
 	#for $choice in $config.data.choices
 		#if $choice in $config.data.current
@@ -47,7 +47,7 @@
 
 #def number($config)
 <tr>
-<td>$config.description</td>
+<td#if $config.indent then ' style="padding-left: %dpx;"' % ($config.indent * 20 + 4) else ''#>$config.description</td>
 <td>
 	<input type="text" id="${config.path}" data-config-type="number" value="$config.data.current" onkeydown="numberTextboxKeydownFilter(event);" onchange="updateConfig('$config.path', this.value, '$key');">
 </td>
@@ -56,16 +56,22 @@
 
 #def text($config)
 <tr>
-<td>$config.description</td>
+<td#if $config.indent then ' style="padding-left: %dpx;"' % ($config.indent * 20 + 4) else ''#>$config.description</td>
 <td>
 	<input type="text" id="${config.path}" data-config-type="text" value="$config.data.current" onchange="updateConfig('$config.path', this.value, '$key');">
 </td>
 </tr>
 #end def
 
+#def heading($config)
+<tr>
+<td colspan="2" class="ui-widget-header" style="padding: 4px 6px;">$config.description</td>
+</tr>
+#end def
+
 #def password($config)
 <tr>
-<td>$config.description</td>
+<td#if $config.indent then ' style="padding-left: %dpx;"' % ($config.indent * 20 + 4) else ''#>$config.description</td>
 <td>
 	<input type="password" id="${config.path}" data-config-type="password" value="" placeholder="#if $config.data.isset then '&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;' else ''#" autocomplete="new-password" onchange="updateConfig('$config.path', this.value, '$key');">
 </td>
@@ -90,6 +96,8 @@
 				$password($config)
 			#elif $config.data.type == "slider"
 				$number($config)
+			#elif $config.data.type == "heading"
+				$heading($config)
 			#end if
 		#end for
 	</table>

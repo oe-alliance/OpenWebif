@@ -347,9 +347,11 @@ def getConfigs(key):
 		title = configfiles.section_config[key][0]
 		pluginLanguageDomain = configfiles.section_config[key][2]
 	if config_entries:
+		pendingHeading = None
 		for entry in config_entries:
 			try:
-				data = getJsonFromConfig(eval(entry.text or ""))  # nosec
+				# An item without a config value is a heading like in Setup.py. It is only shown when an option follows.
+				data = getJsonFromConfig(eval(entry.text)) if entry.text and entry.text.strip() else {"result": True, "type": "heading"}  # nosec
 				if data is None:
 					continue
 				# print("[OpenWebif] -D- config entry: %s" % entry.text)
@@ -366,11 +368,19 @@ def getConfigs(key):
 					text = text % tuple(values)
 				if "limits" in data:
 					text = f"{text} ({data['limits'][0]} - {data['limits'][1]})"
-				configs.append({
+				item = {
 					"description": text,
 					"path": entry.text or "",
+					"indent": int(entry.get("indent", 0) or 0),
 					"data": data
-				})
+				}
+				if data["type"] == "heading":
+					pendingHeading = item
+					continue
+				if pendingHeading:
+					configs.append(pendingHeading)
+					pendingHeading = None
+				configs.append(item)
 			except Exception:
 				pass
 	return {
