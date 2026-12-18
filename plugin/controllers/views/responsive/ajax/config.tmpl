@@ -87,6 +87,19 @@
 </div>
 #end def
 
+#def password($config)
+<div class="row clearfix">
+	<div class="col-xs-5 align-right" style="padding-top:8px">
+		<label>$config.description</label>
+	</div>
+	<div class="col-xs-5">
+		<div class="form-line">
+			<input type="password" name="${config.path}" id="${config.path}" data-config-type="password" value="" placeholder="#if $config.data.isset then '••••••••' else ''#" class="form-control" autocomplete="new-password" onchange="updateConfig('$config.path', this.value, '$key');">
+		</div>
+	</div>
+</div>
+#end def
+
 <div id="content_main">
 	<div style="display:none" id="thistitleconfig">
 		<i class='material-icons material-icons-centered'>settings</i>
@@ -104,6 +117,8 @@
 				$number($config)
 			#elif $config.data.type == "text"
 				$text($config)
+			#elif $config.data.type == "password"
+				$password($config)
 			#elif $config.data.type == "slider"
 				$number($config)
 			#end if

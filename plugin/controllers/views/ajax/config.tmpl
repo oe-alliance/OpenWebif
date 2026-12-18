@@ -63,6 +63,15 @@
 </tr>
 #end def
 
+#def password($config)
+<tr>
+<td>$config.description</td>
+<td>
+	<input type="password" id="${config.path}" data-config-type="password" value="" placeholder="#if $config.data.isset then '••••••••' else ''#" autocomplete="new-password" onchange="updateConfig('$config.path', this.value, '$key');">
+</td>
+</tr>
+#end def
+
 <div id="content_main">
 	<h3 class="ui-widget-header">$title</h3>
 	<table id="configuration">
@@ -77,6 +86,8 @@
 				$number($config)
 			#elif $config.data.type == "text"
 				$text($config)
+			#elif $config.data.type == "password"
+				$password($config)
 			#elif $config.data.type == "slider"
 				$number($config)
 			#end if
