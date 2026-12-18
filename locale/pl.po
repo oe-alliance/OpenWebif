@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: OpenWebif\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-11 14:04+0200\n"
-"PO-Revision-Date: 2026-10-23 18:57+0000\n"
+"PO-Revision-Date: 2026-11-16 11:53+0000\n"
 "Last-Translator: pololoko111 <pololoko111@o2.pl>\n"
 "Language-Team: Polish <https://hosted.weblate.org/projects/e2openplugin-"
 "openwebif/e2openplugin-openwebif/pl/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
 "|| n%100>=20) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.11.dev0\n"
+"X-Generator: Weblate 2026.12.dev0\n"
 
 #, python-format
 msgid "%02d.%02d."
@@ -135,7 +135,7 @@ msgstr "Dodaj tagi do nagrań"
 
 #, python-format
 msgid "Added %s to alternative service %s."
-msgstr "Dodano %s do usługi alternatywnej %s."
+msgstr "Dodano %s do kanału alternatywnego %s."
 
 msgid "After"
 msgstr "Po"
@@ -159,7 +159,7 @@ msgstr ""
 "Public License wersja 3 opublikowanej przez Free Software Foundation."
 
 msgid "All alternative services deleted."
-msgstr "Wszystkie usługi alternatywne zostały usunięte."
+msgstr "Wszystkie kanały alternatywne zostały usunięte."
 
 msgid "Allow duplicates"
 msgstr "Zezwalaj na duplikaty"
@@ -184,7 +184,7 @@ msgid "Any day"
 msgstr "Dowolny dzień"
 
 msgid "Any service/recording"
-msgstr "Dowolna usługa/nagranie"
+msgstr "Jakikolwiek kanał/nagranie"
 
 msgid "April"
 msgstr "Kwiecień"
@@ -1030,7 +1030,7 @@ msgid "No bouquet name given!"
 msgstr "Nie podano nazwy listy kanałów!"
 
 msgid "No current service given!"
-msgstr "Nie podano bieżącej usługi!"
+msgstr "Brak aktualnych informacji o kanale!"
 
 msgid "No event found! Not recording!"
 msgstr "Nie znaleziono wydarzenia! Nie nagrywam!"
@@ -1051,7 +1051,7 @@ msgid "No network connection"
 msgstr "Brak połączenia z siecią"
 
 msgid "No new servicename given!"
-msgstr "Nie podano nowej nazwy usługi!"
+msgstr "Nie podano nowej nazwy kanału!"
 
 msgid "No position given!"
 msgstr "Nie podano pozycji!"
@@ -1060,7 +1060,7 @@ msgid "No provider given!"
 msgstr "Nie podano dostawcy!"
 
 msgid "No service given!"
-msgstr "Nie podano usługi!"
+msgstr "Brak kanału!"
 
 msgid "No, cancel"
 msgstr "Nie, anuluj"
@@ -1384,57 +1384,57 @@ msgid "September"
 msgstr "Wrzesień"
 
 msgid "Service"
-msgstr "Usługa"
+msgstr "Kanał"
 
 #, python-format
 msgid "Service %s added."
-msgstr "Usługa %s została dodana."
+msgstr "Dodano kanał %s."
 
 #, python-format
 msgid "Service %s already exists in bouquet %s."
-msgstr "Usługa %s już istnieje na liście kanałów %s."
+msgstr "Kanał %s już istnieje na liście kanałów %s."
 
 #, python-format
 msgid "Service %s can not be removed."
-msgstr "Nie można usunąć usługi %s."
+msgstr "Nie można usunąć kanału %s."
 
 #, python-format
 msgid "Service %s is locked."
-msgstr "Usługa %s jest zablokowana."
+msgstr "Kanał %s jest zablokowany."
 
 #, python-format
 msgid "Service %s is unlocked."
-msgstr "Usługa %s jest odblokowana."
+msgstr "Kanał %s jest odblokowany."
 
 #, python-format
 msgid "Service %s moved."
-msgstr "Usługa %s została przeniesiona."
+msgstr "Kanał %s został przeniesiony."
 
 #, python-format
 msgid "Service %s removed from bouquet %s."
-msgstr "Usługa %s została usunięta z listy kanałów %s."
+msgstr "Kanał %s został usunięty z listy kanałów %s."
 
 #, python-format
 msgid "Service %s removed."
-msgstr "Usługa %s została usunięta."
+msgstr "Kanał %s został usunięty."
 
 msgid "Service ID (SID)"
-msgstr "Identyfikator usługi (SID)"
+msgstr "Identyfikator kanału (SID)"
 
 msgid "Service can not be moved."
-msgstr "Nie można przenieść usługi."
+msgstr "Nie można przenieść kanału."
 
 msgid "Service can not be renamed."
-msgstr "Nie można zmienić nazwy usługi."
+msgstr "Nie można zmienić nazwy kanału."
 
 msgid "Service is not an alternative."
-msgstr "Usługa nie jest alternatywą."
+msgstr "Kanał nie jest alternatywą."
 
 msgid "Service renamed successfully."
-msgstr "Nazwa usługi została zmieniona."
+msgstr "Nazwa kanału została zmieniona."
 
 msgid "Services"
-msgstr "Usługi"
+msgstr "Kanały"
 
 msgid "Serving stream"
 msgstr "Strumień obsługujący"
@@ -1491,7 +1491,7 @@ msgid "Show picons in channel list"
 msgstr "Pokazuj pikony na liście kanałów"
 
 msgid "Show service type in channel list"
-msgstr "Pokazuj typ usługi na liście kanałów"
+msgstr "Pokazuj typ kanału na liście kanałów"
 
 msgid "Shutdown"
 msgstr "Wyłącz"
@@ -1585,7 +1585,7 @@ msgid "Subnet mask"
 msgstr "Maska podsieci"
 
 msgid "Subservices"
-msgstr "Usługi dodatkowe"
+msgstr "Kanały dodatkowe"
 
 msgid "Sun"
 msgstr "Nie"
@@ -1664,7 +1664,7 @@ msgid "Theme mode"
 msgstr "Tryb motywu"
 
 msgid "This service can not be added."
-msgstr "Nie można dodać tej usługi."
+msgstr "Nie można dodać tego kanału."
 
 msgid "Thu"
 msgstr "Czw"
@@ -2111,7 +2111,7 @@ msgid "zap"
 msgstr "przełącz"
 
 msgid "Add service name to stream information"
-msgstr "Dodaj nazwę usługi do informacji o strumieniu"
+msgstr "Dodaj nazwę kanału do informacji o strumieniu"
 
 msgid "Allow IPK Upload"
 msgstr "Zezwalaj na wysyłanie IPK"
