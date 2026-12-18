@@ -348,6 +348,9 @@ def getConfigs(key):
 					text = newtext
 				else:
 					text = _(text)
+				values = [x for x in entry.get("data", "").split(",") if x]
+				if values and text.count("%s") == len(values):  # Same as Setup.formatItemText
+					text = text % tuple(values)
 				if "limits" in data:
 					text = f"{text} ({data['limits'][0]} - {data['limits'][1]})"
 				configs.append({
