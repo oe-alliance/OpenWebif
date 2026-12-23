@@ -195,7 +195,7 @@ def saveConfig(path, value, save):
 		}
 
 	try:
-		if cnf.__class__.__name__ in ("ConfigBoolean", "ConfigEnableDisable", "ConfigYesNo"):
+		if isinstance(cnf, ConfigBoolean):
 			cnf.value = value == "true"
 		elif cnf.__class__.__name__ == "ConfigSet":
 			values = cnf.value
