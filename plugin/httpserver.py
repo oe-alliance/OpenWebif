@@ -106,6 +106,28 @@ def getAllNetworks():
 		return tempaddrs
 
 
+def parseAddress(address):
+	try:
+		return ipaddress.ip_address(str(address))
+	except ValueError:
+		return None
+
+
+def isInNetworks(address, networks):
+	address = parseAddress(address)
+	return address is not None and any(address in ipaddress.ip_network(str(network), strict=False) for network in networks or [])
+
+
+def isLocalAddress(address, networks):  # An address of this receiver itself or of one of its networks.
+	parsed = parseAddress(address)
+	return parsed is not None and (parsed.is_loopback or isInNetworks(address, networks))
+
+
+def isPrivateAddress(address):
+	address = parseAddress(address)
+	return address is not None and address.is_private
+
+
 def verifyCallback(connection, x509, errnum, errdepth, ok):
 	if not ok:
 		print(f'[OpenWebif] Invalid cert from subject: {str(x509.get_subject())}')
@@ -335,18 +357,40 @@ class AuthResource(resource.Resource):
 					return True
 		return False
 
-	def render(self, request):
-		# host = request.getHost().host
+	def cleanAddress(self, address):
+		address = toString(address).strip()
+		if address.startswith("::ffff:"):
+			address = address.replace("::ffff:", "")
+
+		if address.startswith("fe80::") and "%" in address:
+			address = address.split("%")[0]
+		return address
+
+	def getPeer(self, request):
 		peer = request.getClientAddress().host
 		if peer is None:
 			peer = request.transport.socket.getpeername()[0]
 
-		if peer.startswith("::ffff:"):
-			peer = peer.replace("::ffff:", "")
+		peer = self.cleanAddress(peer)
+		# A proxy names its client in "X-Forwarded-For". Anybody can send this header, so it is only read when the request comes
+		# from this receiver or from one of its networks: from there nothing is gained by a wrong address.
+		forwarded = request.requestHeaders.getRawHeaders("x-forwarded-for")
+		if forwarded:
+			networks = getAllNetworks()
+			if isLocalAddress(peer, networks):
+				# Each proxy appends the address it got the request from, so the list is read from its end. Local addresses are
+				# further proxies. The first other entry is the client, and everything before it was sent by the client.
+				for address in reversed(",".join(toString(x) for x in forwarded).split(",")):
+					address = self.cleanAddress(address)
+					if address:
+						peer = address
+						if not isLocalAddress(peer, networks):
+							break
+		return peer
 
-		if peer.startswith("fe80::") and "%" in peer:
-			peer = peer.split("%")[0]
-
+	def render(self, request):
+		# host = request.getHost().host
+		peer = self.getPeer(request)
 		if self.login(request.getUser(), request.getPassword(), peer) is False:
 			request.setHeader('WWW-authenticate', 'Basic realm="OpenWebif"')
 			errpage = resource.ErrorPage(http.UNAUTHORIZED, "Unauthorized", "401 Authentication required")
@@ -358,34 +402,19 @@ class AuthResource(resource.Resource):
 		global site, sslsite
 		session = request.getSession().sessionNamespaces
 		host = request.getHost().host
-		peer = request.getClientAddress().host
+		peer = self.getPeer(request)
 		host = toString(host)
-		if request.getHeader("x-forwarded-for"):
-			peer = request.getHeader("x-forwarded-for")
-
-		if peer is None:
-			peer = request.transport.socket.getpeername()[0]
-
-		peer = toString(peer)
-		if peer.startswith("::ffff:"):
-			peer = peer.replace("::ffff:", "")
-
-		if peer.startswith("fe80::") and "%" in peer:
-			peer = peer.split("%")[0]
 
 		# Handle all conditions where auth may be skipped/disabled
 
 		# #1: Auth is disabled and access is from local network
 		if (not request.isSecure() and config.OpenWebif.auth.value is False) or (request.isSecure() and config.OpenWebif.https_auth.value is False):
-			networks = getAllNetworks()
-			if networks:
-				for network in networks:
-					if ipaddress.ip_address(str(peer)) in ipaddress.ip_network(str(network), strict=False):
-						return self.resource.getChildWithDefault(path, request)
+			if isInNetworks(peer, getAllNetworks()):
+				return self.resource.getChildWithDefault(path, request)
 
 		# #2: Auth is disabled and access is from private address space (Usually VPN) and access for VPNs has been granted
 		if (not request.isSecure() and config.OpenWebif.auth.value is False) or (request.isSecure() and config.OpenWebif.https_auth.value is False):
-			if config.OpenWebif.vpn_access.value is True and ipaddress.ip_address(str(peer)).is_private:
+			if config.OpenWebif.vpn_access.value is True and isPrivateAddress(peer):
 				return self.resource.getChildWithDefault(path, request)
 
 		# #3: Access is from localhost and streaming auth is disabled - or - we only want to see our IPv6 (For inadyn-mt)
@@ -438,13 +467,7 @@ class AuthResource(resource.Resource):
 	def login(self, user, passwd, peer):
 		if user == "root" and config.OpenWebif.no_root_access.value:
 			# Override "no root" for logins from local/private networks
-			samenet = False
-			networks = getAllNetworks()
-			if networks:
-				for network in networks:
-					if ipaddress.ip_address(str(peer)) in ipaddress.ip_network(str(network), strict=False):
-						samenet = True
-			if not (ipaddress.ip_address(str(peer)).is_private or samenet):
+			if not (isPrivateAddress(peer) or isInNetworks(peer, getAllNetworks())):
 				return False
 		return checkLogin(user, passwd)
 
