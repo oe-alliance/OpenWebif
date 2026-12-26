@@ -19,10 +19,12 @@
 ##########################################################################
 
 import ipaddress
+from fcntl import ioctl
 from importlib.util import spec_from_file_location, module_from_spec
 from os import listdir, makedirs, remove, symlink
 from os.path import exists, islink
-from socket import has_ipv6
+from socket import AF_INET, SOCK_DGRAM, has_ipv6, inet_ntoa, socket
+from struct import pack
 import sys
 from OpenSSL import SSL
 from OpenSSL import crypto
@@ -67,6 +69,21 @@ global listener, server_to_stop, site, sslsite
 listener = []
 
 INET6 = "/proc/net/if_inet6"
+SIOCGIFADDR = 0x8915
+SIOCGIFNETMASK = 0x891B
+
+
+def getIPv4Network(iface):
+	# Ask the kernel, iNetwork reports 0.0.0.0 in some images although there is an address.
+	request = pack("256s", iface.encode()[:15])
+	try:
+		with socket(AF_INET, SOCK_DGRAM) as sock:
+			ip, netmask = [inet_ntoa(ioctl(sock.fileno(), x, request)[20:24]) for x in (SIOCGIFADDR, SIOCGIFNETMASK)]
+	except OSError:  # No such adapter or no IPv4 address.
+		return None
+	if "0.0.0.0" in (ip, netmask):  # This would match every address.
+		return None
+	return str(ipaddress.IPv4Network(f"{ip}/{netmask}", strict=False))
 
 
 def getAllNetworks():
@@ -87,18 +104,11 @@ def getAllNetworks():
 					tmpaddr = str(ipaddress.IPv6Network(str(tmpaddr), strict=False))
 
 				tempaddrs.append(tmpaddr)
-	# Crappy legacy IPv4 has no proc entry with clean addresses
-	ifaces = iNetwork.getConfiguredAdapters()
-	for iface in ifaces:
-		# IPv4 and old fashioned netmask are served as silly arrays
-		crap = iNetwork.getAdapterAttribute(iface, "ip")
-		if not crap or len(crap) != 4:
-			continue
-		ip = '.'.join(str(x) for x in crap)
-		netmask = str(sum([bin(int(x)).count('1') for x in iNetwork.getAdapterAttribute(iface, "netmask")]))
-		ip = ip + "/" + netmask
-		tmpaddr = str(ipaddress.IPv4Network(str(ip), strict=False))
-		tempaddrs.append(tmpaddr)
+	# IPv4 has no proc entry with clean addresses
+	for iface in iNetwork.getConfiguredAdapters():
+		network = getIPv4Network(iface)
+		if network:
+			tempaddrs.append(network)
 
 	if tempaddrs == []:
 		return None
