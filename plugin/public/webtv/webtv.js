@@ -202,7 +202,7 @@ $.widget("custom.iconselectmenu", $.ui.selectmenu, {
 
 			if (!$('#modaldialog').length) {
 				if (confirm(strings.notunerfree + ' ' + strings.switchchannelquestion)) self.zapAndPlay(sref, name, switchRequest);
-				else if (self.onFailure) self.onFailure();
+				else if (self.onFailure) self.onFailure('cancelled');
 				return;
 			}
 
@@ -289,9 +289,17 @@ $.widget("custom.iconselectmenu", $.ui.selectmenu, {
 					hls.on(Hls.Events.MANIFEST_PARSED, function () {
 						if (_hls === hls && self.playRequested) self.startPlayback();
 					});
+					var mediaRecoveryAttempted = false;
 					hls.on(Hls.Events.ERROR, function (event, data) {
 						if (_hls !== hls || !data.fatal) return;
-						if (self.onFailure) return self.onFailure();
+						if (self.onFailure) {
+							if (data.type === Hls.ErrorTypes.MEDIA_ERROR && !mediaRecoveryAttempted) {
+								mediaRecoveryAttempted = true;
+								hls.recoverMediaError();
+								return;
+							}
+							return self.onFailure();
+						}
 						if (data.type === Hls.ErrorTypes.NETWORK_ERROR) {
 							hls.startLoad();
 						} else if (data.type === Hls.ErrorTypes.MEDIA_ERROR) {

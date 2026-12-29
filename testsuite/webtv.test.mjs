@@ -5,15 +5,15 @@ import {runInNewContext} from 'node:vm';
 
 const source = readFileSync(new URL('../plugin/public/webtv/webtv.js', import.meta.url), 'utf8');
 
-function createPlayer(Hls) {
+function createPlayer(Hls, confirm = () => false) {
 	const requests = [], releases = [];
 	const video = {pause() {}, load() {}, removeAttribute() {}, play() {}, canPlayType: () => 'maybe'};
-	const $ = () => ({is: () => false});
+	const $ = () => ({is: () => false, length: 0});
 	$.Deferred = () => ({resolve: () => ({promise: () => Promise.resolve()})});
 	$.ajax = options => { requests.push(options); };
 	const context = {
 		window:{location:{protocol:'http:', hostname:'receiver'}}, document:{getElementById: () => video},
-		navigator:{userAgent:''}, $, Hls, fetch:(url, options) => {
+		navigator:{userAgent:''}, confirm, $, Hls, fetch:(url, options) => {
 			releases.push([url, options.method, options.keepalive]);
 			return Promise.resolve();
 		}
@@ -103,4 +103,40 @@ test('A direct stream uses the configured port and needs no HLS cleanup', () => 
 	player.setUrl('1:0:1:test', 'Example', true);
 	assert.equal(video.src, 'http://receiver:9001/1:0:1:test');
 	assert.equal(player.activeLive555Url, '');
+});
+
+test('A fatal hls.js media error tries recovery once before ending playback', () => {
+	const handlers = [];
+	let recoveries = 0;
+	class Hls {
+		static isSupported() { return true; }
+		static Events = {ERROR:'error'};
+		static ErrorTypes = {NETWORK_ERROR:'networkError', MEDIA_ERROR:'mediaError'};
+		on(type, callback) { if (type === 'error') handlers.push(callback); }
+		attachMedia() {}
+		recoverMediaError() { recoveries++; }
+		destroy() {}
+	}
+	const {player} = createPlayer(Hls);
+	let failures = 0;
+	player.onFailure = () => failures++;
+	player.loadUrl('/live.m3u8', true);
+	const fatalMedia = {fatal:true, type:'mediaError'};
+	handlers[0]('error', fatalMedia);
+	assert.equal(recoveries, 1);
+	assert.equal(failures, 0);
+	handlers[0]('error', fatalMedia);
+	assert.equal(recoveries, 1);
+	assert.equal(failures, 1);
+});
+
+test('Declining to zap when no tuner is free cancels without a playback error', () => {
+	const {player, video, requests} = createPlayer(undefined, () => false);
+	const reasons = [];
+	player.onFailure = reason => reasons.push(reason);
+	player.startLiveChannel('busy', 'Busy TV', ++player.switchRequest, 'current');
+	requests[0].success({service:{isplayable:false}});
+	assert.deepEqual(reasons, ['cancelled']);
+	assert.equal(requests.length, 1);
+	assert.equal(video.src, undefined);
 });

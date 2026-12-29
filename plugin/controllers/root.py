@@ -37,7 +37,7 @@ from .wol import WOLSetupController, WOLClientController
 from .file import FileController
 from .MultiBoot import MultiBootController
 from .Scripts import ScriptsController
-from .defaults import getOpenwebifPackageVersion, getPublicPath, VIEWS_PATH, setMobile, globalVars
+from .defaults import OPENWEBIFPACKAGEVERSION, getPublicPath, VIEWS_PATH, setMobile, globalVars
 from .utilities import toBinary
 
 
@@ -134,4 +134,4 @@ class RootController(BaseController):
 			streams["auth"] = ""
 		if request.isSecure():
 			streams["live555_hls_base"] = ""
-		return {**streams, "version": getOpenwebifPackageVersion()}
+		return {**streams, "version": OPENWEBIFPACKAGEVERSION}

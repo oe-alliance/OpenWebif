@@ -2,7 +2,10 @@ const $ = selector => document.querySelector(selector);
 const viewer = $('#viewer'), list = $('#list'), query = $('#query'), bouquet = $('#bouquet');
 const directory = $('#folder'), sort = $('#sort'), wide = $('#wide'), power = $('#power');
 const labels = $('#tv').dataset, dialog = $('dialog');
-const locale = document.documentElement.lang;
+let locale;
+try {
+	locale = Intl.getCanonicalLocales(document.documentElement.lang)[0];
+} catch { /* Fall back to the browser locale. */ }
 const clock = new Intl.DateTimeFormat(locale, {hour:'2-digit', minute:'2-digit'});
 const time = seconds => clock.format(seconds * 1000);
 const now = () => Math.floor(Date.now() / 1000);
@@ -370,7 +373,7 @@ const settings = $('#hlsPlayer').dataset;
 player.attach(settings.auth, settings.port, settings.hls, {
 	notunerfree:labels.noTuner, switchchannelquestion:labels.switch
 });
-player.onFailure = () => stop(labels.playError);
+player.onFailure = reason => stop(reason === 'cancelled' ? '' : labels.playError);
 $('#channels').disabled = $('#settings').disabled = secure;
 if (secure) $('#channels').title = labels.secure;
 summary();
