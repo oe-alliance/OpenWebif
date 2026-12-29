@@ -33,6 +33,12 @@ Read the [OpenWebif documentation](https://oe-alliance.github.io/OpenWebif/).
 
 Browse [OpenWebif API Wiki](https://github.com/oe-alliance/OpenWebif/wiki/OpenWebif-API-documentation).
 
+### Standalone Web TV
+
+On receivers with Web TV, choose **Web TV (standalone)** in Classic or Responsive, or open `/watch`. Select a channel or recording to play it in the browser. **Wide view** moves the list below the video. Switching views, searching and browsing folders leave playback running. **Stop** ends the stream.
+
+Live TV uses the receiver’s existing HLS or direct stream over HTTP. Over HTTPS only recordings are available. Playback depends on browser codec support. Turn on **Zap before streaming** to change the channel on the TV as well. This option is off by default.
+
 ## Found a Problem / Issue / Bug / Missing Feature?
 First, check whether it's [already been logged](https://github.com/oe-alliance/OpenWebif/issues).
 

@@ -276,6 +276,19 @@ class GetSession(Resource):
 			return None
 
 
+def getWebTVStreams(request):
+	auth = ""
+	if config.OpenWebif.auth_for_streaming.value:
+		session = GetSession()
+		credentials = session.GetAuth(request)
+		auth = ":".join(credentials) + "@" if credentials is not None else f"-sid:{session.GetSID(request)}@"
+	return {
+		"streaming_port": int(config.OpenWebif.streamport.value),
+		"live555_hls_base": getLive555HlsWebTVBase(request.getRequestHostname()) if globalVars.live555Hls else "",
+		"auth": auth
+	}
+
+
 def getStream(session, request, m3ufile):
 	sref = getUrlArg(request, "ref")
 	sref = unquote(unquote(sref)) if sref is not None else ""

@@ -378,6 +378,9 @@ msgstr "Abbrechen"
 msgid "Cancelled"
 msgstr "Abgebrochen"
 
+msgid "Cannot play this stream in the browser."
+msgstr "Dieser Stream lässt sich im Browser nicht abspielen."
+
 msgid "Capacity"
 msgstr "Kapazität"
 
@@ -387,11 +390,17 @@ msgstr "Bildschirmfoto"
 msgid "Channel"
 msgstr "Kanal"
 
+msgid "Channel list"
+msgstr "Senderliste"
+
 msgid "Channels"
 msgstr "Kanäle"
 
 msgid "Chipset"
 msgstr "Chipsatz"
+
+msgid "Choose a channel or recording"
+msgstr "Sender oder Aufnahme auswählen"
 
 msgid "Cleanup Timers"
 msgstr "Timer aufräumen"
@@ -863,6 +872,12 @@ msgstr "Verbindungsgeschwindigkeit"
 msgid "List of Timers has been cleaned"
 msgstr "Timerliste wurde aufgeräumt"
 
+msgid "Live"
+msgstr "Live"
+
+msgid "Live TV requires HTTP."
+msgstr "Live-TV benötigt HTTP."
+
 msgid "Loading..."
 msgstr "Laden…"
 
@@ -1011,6 +1026,9 @@ msgstr "Neuer Favorit:"
 msgid "New Name"
 msgstr "Neuer Name"
 
+msgid "Newest first"
+msgstr "Neueste zuerst"
+
 msgid "Next Event"
 msgstr "Nächste Sendung"
 
@@ -1062,6 +1080,9 @@ msgstr "Keine Position angegeben!"
 msgid "No provider given!"
 msgstr "Kein Provider angegeben!"
 
+msgid "No results"
+msgstr "Keine Treffer"
+
 msgid "No service given!"
 msgstr "Kein Service angegeben!"
 
@@ -1112,6 +1133,9 @@ msgstr "Nachlauf der Aufnahme (in Min.)"
 
 msgid "Offset before recording (mins)"
 msgstr "Vorlauf der Aufnahme (in Min.)"
+
+msgid "Oldest first"
+msgstr "Älteste zuerst"
 
 msgid "On"
 msgstr "Ein"
@@ -1217,6 +1241,9 @@ msgstr "Anbieter"
 msgid "Providers"
 msgstr "Anbieter"
 
+msgid "Put the receiver in standby? This turns off the TV picture."
+msgstr "Receiver in den Standby schalten? Das Fernsehbild wird ausgeschaltet."
+
 msgid "REC"
 msgstr ""
 
@@ -1237,6 +1264,9 @@ msgstr "Aufnahme"
 
 msgid "Recording Type"
 msgstr "Aufnahmetyp"
+
+msgid "Recordings"
+msgstr "Aufnahmen"
 
 msgid "Refresh"
 msgstr "Aktualisieren"
@@ -1573,6 +1603,9 @@ msgstr "BEGINNT SCHREIBEN"
 msgid "State"
 msgstr ""
 
+msgid "Stop"
+msgstr "Stopp"
+
 msgid "Storage"
 msgstr ""
 
@@ -1652,6 +1685,9 @@ msgstr "Der Parameter '%s' darf nicht leer sein"
 msgid "The parameter 'command' must be a number"
 msgstr "Der Parameter 'command' muss eine Zahl sein"
 
+msgid "The receiver did not confirm the stop."
+msgstr "Der Receiver hat den Stopp nicht bestätigt."
+
 #, python-format
 msgid "The timer '%s' has been %s successfully"
 msgstr "Timer '%s' wurde erfolgreich %s"
@@ -1669,6 +1705,12 @@ msgstr "Design-Thema"
 
 msgid "Theme mode"
 msgstr "Design-Modus"
+
+msgid "This also changes the channel on the TV."
+msgstr "Damit wechselt auch der Sender am Fernseher."
+
+msgid "This list is empty."
+msgstr "Diese Liste ist leer."
 
 msgid "This service can not be added."
 msgstr "Dieser Service kann nicht hinzugefügt werden."
@@ -1794,6 +1836,9 @@ msgstr "Unbekanntes Kommando: '%s'"
 msgid "Upcoming Events"
 msgstr "Nachfolgende Sendungen"
 
+msgid "Unable to load the list."
+msgstr "Liste konnte nicht geladen werden."
+
 msgid "Update"
 msgstr "Aktualisieren"
 
@@ -1876,6 +1921,9 @@ msgstr "Warte auf Antwort ..."
 msgid "Wake Up"
 msgstr "Aufwecken"
 
+msgid "Wake the receiver? HDMI-CEC may turn on the TV."
+msgstr "Receiver aufwecken? HDMI-CEC kann den Fernseher einschalten."
+
 msgid "Wakeup"
 msgstr "Aufwecken"
 
@@ -1888,6 +1936,9 @@ msgstr "Mi"
 msgid "Web TV"
 msgstr "Web TV"
 
+msgid "Web TV (standalone)"
+msgstr "Web TV (eigene Ansicht)"
+
 msgid "Wed"
 msgstr "Mi"
 
@@ -1899,6 +1950,9 @@ msgstr "Wöchentlich (Montag)"
 
 msgid "Weekly (Sunday)"
 msgstr "Wöchentlich (Sonntag)"
+
+msgid "Wide view"
+msgstr "Großbild"
 
 msgid "Widescreen"
 msgstr "Breitbild"

@@ -7,7 +7,7 @@ var PlayerObj = function () {
 	var _hls = null;
 	var _video = null;
 	return {
-		setup: function (auth, streamingport, live555HlsBase, strings) {
+		attach: function (auth, streamingport, live555HlsBase, strings) {
 			self = this;
 			self.auth = auth;
 			self.streamingport = streamingport;
@@ -21,12 +21,13 @@ var PlayerObj = function () {
 			self.nativeLiveMonitorTimer = null;
 			self.nativeLiveMonitorRequest = null;
 			self.strings = strings || {};
+			_video = document.getElementById('hlsPlayer');
+		}, setup: function (auth, streamingport, live555HlsBase, strings) {
+			this.attach(auth, streamingport, live555HlsBase, strings);
 			self.pl = GetLSValue('webtvplayerl', 'hls');
 			self.pr = GetLSValue('webtvplayerr', 'hls');
 			self.folderoptions = '';
 			self.dn = '';
-
-			_video = document.getElementById('hlsPlayer');
 
 			$('#sbtn0').click(function () {
 				++self.switchRequest;
@@ -156,18 +157,22 @@ $.widget("custom.iconselectmenu", $.ui.selectmenu, {
 				if (window.console) console.warn('Unable to release Live555 HLS source', status, error);
 			});
 
-		}, startLiveChannel: function (sref, name, switchRequest) {
+			return stopRequest;
+
+		}, startLiveChannel: function (sref, name, switchRequest, playingRef) {
 			if ($('#wzapstream').is(':checked')) {
 				self.zapAndPlay(sref, name, switchRequest);
 				return;
 			}
 			$.ajax({
 				url: '/api/serviceplayable',
+				error: function () { if (self.onFailure && switchRequest === self.switchRequest) self.onFailure(); },
 				dataType: 'json',
 				cache: false,
-				data: { sRef: sref, sRefPlaying: current_ref || '' },
+				data: { sRef: sref, sRefPlaying: playingRef || window.current_ref || '' },
 				success: function (data) {
 					if (switchRequest !== self.switchRequest) return;
+					if (self.onFailure && (!data || !data.service)) return self.onFailure();
 					if (data.service && data.service.isplayable) {
 						self.setUrl(sref, name, true);
 						self.play();
@@ -180,11 +185,13 @@ $.widget("custom.iconselectmenu", $.ui.selectmenu, {
 		}, zapAndPlay: function (sref, name, switchRequest) {
 			$.ajax({
 				url: '/api/zap',
+				error: function () { if (self.onFailure && switchRequest === self.switchRequest) self.onFailure(); },
 				dataType: 'json',
 				cache: false,
 				data: { sRef: sref, title: name },
-				success: function () {
+				success: function (data) {
 					if (switchRequest !== self.switchRequest) return;
+					if (self.onFailure && (!data || !data.result)) return self.onFailure();
 					self.setUrl(sref, name, true);
 					self.play();
 				}
@@ -195,6 +202,7 @@ $.widget("custom.iconselectmenu", $.ui.selectmenu, {
 
 			if (!$('#modaldialog').length) {
 				if (confirm(strings.notunerfree + ' ' + strings.switchchannelquestion)) self.zapAndPlay(sref, name, switchRequest);
+				else if (self.onFailure) self.onFailure();
 				return;
 			}
 
@@ -229,15 +237,13 @@ $.widget("custom.iconselectmenu", $.ui.selectmenu, {
 						base += ':' + window.location.port;
 					self.loadUrl(base + '/file?file=' + path + escape(fn), false);
 				} else if (self.live555HlsBase) {
-					self.loadUrl(self.live555HlsBase + '?ref=' + encodeURIComponent(sref), true);
+					self.loadUrl(self.live555HlsBase + '?ref=' + encodeURIComponent(sref), true, true);
 				} else {
 					self.loadUrl('http://' + self.auth + window.location.hostname + ':' + self.streamingport + '/' + sref, false);
 				}
-			} catch (e) { }
+			} catch (e) { if (self.onFailure) self.onFailure(); }
 
-		}, loadUrl: function (url, isHls) {
-			var isLive555Hls = isHls && self.live555HlsBase &&
-				url.indexOf(self.live555HlsBase) === 0;
+		}, loadUrl: function (url, isHls, isLive555Hls) {
 			if (isLive555Hls) {
 				url = self.withNewWebTvSession(url);
 			}
@@ -285,6 +291,7 @@ $.widget("custom.iconselectmenu", $.ui.selectmenu, {
 					});
 					hls.on(Hls.Events.ERROR, function (event, data) {
 						if (_hls !== hls || !data.fatal) return;
+						if (self.onFailure) return self.onFailure();
 						if (data.type === Hls.ErrorTypes.NETWORK_ERROR) {
 							hls.startLoad();
 						} else if (data.type === Hls.ErrorTypes.MEDIA_ERROR) {
@@ -301,7 +308,7 @@ $.widget("custom.iconselectmenu", $.ui.selectmenu, {
 						if (self.playRequested) self.startPlayback();
 					};
 					_video.src = url;
-				}
+				} else if (self.onFailure) self.onFailure();
 			} else {
 				_video.src = url;
 			}
@@ -390,7 +397,7 @@ $.widget("custom.iconselectmenu", $.ui.selectmenu, {
 			self.nativeLiveMonitorRequest = null;
 			if (request) request.abort();
 
-		}, stop: function () {
+		}, stop: function (leaving) {
 			self.stopNativeLiveMonitor();
 			var stopUrl = self.activeLive555Url;
 			self.activeLive555Url = '';
@@ -409,6 +416,9 @@ $.widget("custom.iconselectmenu", $.ui.selectmenu, {
 				if (self.pendingStop) return self.pendingStop;
 				return $.Deferred().resolve().promise();
 			}
+
+			if (leaving && window.fetch && !new URL(stopUrl, window.location.href).username)
+				return window.fetch(stopUrl, {method: 'DELETE', keepalive: true}).catch(function () {});
 
 			var stopRequest = $.ajax({
 				url: stopUrl,

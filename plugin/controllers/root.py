@@ -25,6 +25,7 @@ from twisted.web import proxy, resource, static
 from Components.config import config
 
 from .models.grab import GrabScreenshot
+from .models.stream import getWebTVStreams
 from .base import BaseController
 from .web import WebController, ApiController
 from .ajax import AjaxController
@@ -36,7 +37,7 @@ from .wol import WOLSetupController, WOLClientController
 from .file import FileController
 from .MultiBoot import MultiBootController
 from .Scripts import ScriptsController
-from .defaults import getPublicPath, VIEWS_PATH, setMobile, globalVars
+from .defaults import getOpenwebifPackageVersion, getPublicPath, VIEWS_PATH, setMobile, globalVars
 from .utilities import toBinary
 
 
@@ -122,3 +123,15 @@ class RootController(BaseController):
 				if uagent.find("iphone") != -1 or uagent.find("ipod") != -1 or uagent.find("blackberry") != -1 or uagent.find("mobile") != -1:
 					setMobile(True)
 		return {}
+
+	def P_watch(self, request):
+		if not globalVars.webTV:
+			return None
+		self.withMainTemplate = False
+		request.setHeader("Cache-Control", "no-store")
+		streams = getWebTVStreams(request)
+		if streams["live555_hls_base"] or request.isSecure():
+			streams["auth"] = ""
+		if request.isSecure():
+			streams["live555_hls_base"] = ""
+		return {**streams, "version": getOpenwebifPackageVersion()}

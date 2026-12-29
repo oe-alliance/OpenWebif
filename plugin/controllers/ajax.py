@@ -31,7 +31,7 @@ from .models.info import getInfo
 from .models.movies import getMovieList, getMovieInfo
 from .models.timers import getTimers
 from .models.config import getConfigs, getConfigsSections
-from .models.stream import GetSession, getLive555HlsWebTVBase
+from .models.stream import getWebTVStreams
 from .base import BaseController
 from .models.locations import getLocations
 from .defaults import OPENWEBIFVER, getPublicPath, VIEWS_PATH, globalVars, EXT_EVENT_INFO_SOURCE
@@ -357,15 +357,6 @@ class AjaxController(BaseController):
 		return ret
 
 	def P_webtv(self, request):
-		streaming_port = int(config.OpenWebif.streamport.value)
-		if config.OpenWebif.auth_for_streaming.value:
-			session = GetSession()
-			if session.GetAuth(request) is not None:
-				auth = ':'.join(session.GetAuth(request)) + "@"
-			else:
-				auth = f"-sid:{session.GetSID(request)}@"
-		else:
-			auth = ""
 		transcoding = globalVars.transcoding
 		transcoder_port = 0
 		if globalVars.transcodingNew:
@@ -378,8 +369,7 @@ class AjaxController(BaseController):
 					transcoder_port = int(config.OpenWebif.streamport.value)
 			except Exception:
 				transcoder_port = 0
-		live555_hls_base = getLive555HlsWebTVBase(request.getRequestHostname()) if globalVars.live555Hls else ""
-		return {"transcoder_port": transcoder_port, "live555hls": globalVars.live555Hls, "live555_hls_base": live555_hls_base, "auth": auth, "streaming_port": streaming_port}
+		return {"transcoder_port": transcoder_port, "live555hls": globalVars.live555Hls, **getWebTVStreams(request)}
 
 	def P_editmovie(self, request):
 		sref = getUrlArg(request, "sRef")

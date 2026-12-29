@@ -489,6 +489,10 @@ msgstr ""
 msgid "Cancelled"
 msgstr ""
 
+#: ../plugin/controllers/i18n.py:618
+msgid "Cannot play this stream in the browser."
+msgstr ""
+
 #: ../plugin/controllers/i18n.py:97
 msgid "Capacity"
 msgstr ""
@@ -501,12 +505,20 @@ msgstr ""
 msgid "Channel"
 msgstr ""
 
+#: ../plugin/controllers/i18n.py:610
+msgid "Channel list"
+msgstr ""
+
 #: ../plugin/controllers/i18n.py:99 ../plugin/controllers/i18n.py:366
 msgid "Channels"
 msgstr ""
 
 #: ../plugin/controllers/i18n.py:100 ../plugin/controllers/models/info.py:349
 msgid "Chipset"
+msgstr ""
+
+#: ../plugin/controllers/i18n.py:607
+msgid "Choose a channel or recording"
 msgstr ""
 
 #: ../plugin/controllers/i18n.py:101
@@ -1135,6 +1147,14 @@ msgstr ""
 msgid "List of Timers has been cleaned"
 msgstr ""
 
+#: ../plugin/controllers/i18n.py:612
+msgid "Live"
+msgstr ""
+
+#: ../plugin/controllers/i18n.py:621
+msgid "Live TV requires HTTP."
+msgstr ""
+
 #: ../plugin/controllers/i18n.py:473
 msgid "Loading..."
 msgstr ""
@@ -1339,6 +1359,10 @@ msgstr ""
 msgid "New Name"
 msgstr ""
 
+#: ../plugin/controllers/i18n.py:613
+msgid "Newest first"
+msgstr ""
+
 #: ../plugin/controllers/i18n.py:107
 msgid "Next Event"
 msgstr ""
@@ -1409,6 +1433,10 @@ msgstr ""
 msgid "No provider given!"
 msgstr ""
 
+#: ../plugin/controllers/i18n.py:615
+msgid "No results"
+msgstr ""
+
 #: ../plugin/controllers/BouquetEditor.py:59
 msgid "No service given!"
 msgstr ""
@@ -1475,6 +1503,10 @@ msgstr ""
 
 #: ../plugin/controllers/i18n.py:340
 msgid "Offset before recording (mins)"
+msgstr ""
+
+#: ../plugin/controllers/i18n.py:614
+msgid "Oldest first"
 msgstr ""
 
 #: ../plugin/controllers/i18n.py:197
@@ -1614,6 +1646,10 @@ msgstr ""
 msgid "Providers"
 msgstr ""
 
+#: ../plugin/controllers/i18n.py:623
+msgid "Put the receiver in standby? This turns off the TV picture."
+msgstr ""
+
 #: ../plugin/controllers/i18n.py:587
 msgid "REC"
 msgstr ""
@@ -1640,6 +1676,10 @@ msgstr ""
 
 #: ../plugin/controllers/i18n.py:583
 msgid "Recording Type"
+msgstr ""
+
+#: ../plugin/controllers/i18n.py:608
+msgid "Recordings"
 msgstr ""
 
 #: ../plugin/controllers/i18n.py:213 ../plugin/controllers/i18n.py:418
@@ -2090,6 +2130,10 @@ msgstr ""
 msgid "State"
 msgstr ""
 
+#: ../plugin/controllers/i18n.py:611
+msgid "Stop"
+msgstr ""
+
 #: ../plugin/controllers/i18n.py:604
 msgid "Storage"
 msgstr ""
@@ -2198,6 +2242,10 @@ msgstr ""
 msgid "The parameter 'command' must be a number"
 msgstr ""
 
+#: ../plugin/controllers/i18n.py:619
+msgid "The receiver did not confirm the stop."
+msgstr ""
+
 #: ../plugin/controllers/models/timers.py:618
 #, python-format
 msgid "The timer '%s' has been %s successfully"
@@ -2220,6 +2268,14 @@ msgstr ""
 
 #: ../plugin/controllers/i18n.py:284 ../plugin/setup.xml
 msgid "Theme mode"
+msgstr ""
+
+#: ../plugin/controllers/i18n.py:620
+msgid "This also changes the channel on the TV."
+msgstr ""
+
+#: ../plugin/controllers/i18n.py:616
+msgid "This list is empty."
 msgstr ""
 
 #: ../plugin/controllers/BouquetEditor.py:335
@@ -2390,6 +2446,10 @@ msgstr ""
 msgid "Upcoming Events"
 msgstr ""
 
+#: ../plugin/controllers/i18n.py:617
+msgid "Unable to load the list."
+msgstr ""
+
 #: ../plugin/controllers/i18n.py:538
 msgid "Update"
 msgstr ""
@@ -2498,6 +2558,10 @@ msgstr ""
 msgid "Wake Up"
 msgstr ""
 
+#: ../plugin/controllers/i18n.py:622
+msgid "Wake the receiver? HDMI-CEC may turn on the TV."
+msgstr ""
+
 #: ../plugin/controllers/i18n.py:435
 msgid "Wakeup"
 msgstr ""
@@ -2512,6 +2576,10 @@ msgstr ""
 
 #: ../plugin/controllers/i18n.py:504
 msgid "Web TV"
+msgstr ""
+
+#: ../plugin/controllers/i18n.py:606
+msgid "Web TV (standalone)"
 msgstr ""
 
 #: ../plugin/controllers/i18n.py:49 ../plugin/controllers/models/movies.py:45
@@ -2529,6 +2597,10 @@ msgstr ""
 
 #: ../plugin/controllers/i18n.py:355
 msgid "Weekly (Sunday)"
+msgstr ""
+
+#: ../plugin/controllers/i18n.py:609
+msgid "Wide view"
 msgstr ""
 
 #: ../plugin/controllers/i18n.py:289

@@ -1,0 +1,80 @@
+#from html import escape
+#from Plugins.Extensions.OpenWebif.controllers.defaults import STB_LANG
+#from Plugins.Extensions.OpenWebif.controllers.i18n import tstrings
+#def label($key)
+#return escape($tstrings[$key])
+#end def
+<!doctype html>
+<html lang="$escape($STB_LANG.replace('_', '-'))">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>$label('webtv') | OpenWebif</title>
+	<link rel="icon" href="/images/favicon.png">
+	<link rel="stylesheet" href="/css/materialicons.min.css">
+	<link rel="stylesheet" href="/webtv/watch.css?v=$escape($version)">
+	<script defer src="/js/jquery-2.2.4.min.js"></script>
+	<script defer src="/webtv/hls.min.js"></script>
+	<script defer src="/webtv/webtv.js?v=$escape($version)"></script>
+	<script type="module" src="/webtv/watch.js?v=$escape($version)"></script>
+</head>
+<body>
+	<header>
+		<a href="/"><i class="material-icons" aria-hidden="true">arrow_back</i>OpenWebif</a>
+		<strong>$label('webtv')</strong>
+		<button id="power" disabled title="$label('powercontrol')" data-sleep="$label('watch_sleep')" data-wake="$label('watch_wake')"
+			data-on="$label('on')" data-standby="$label('standby')">$label('powercontrol')</button>
+		<button id="settings" title="$label('settings')" aria-label="$label('settings')"><i class="material-icons" aria-hidden="true">tune</i></button>
+	</header>
+	<main id="tv" data-no-epg="$label('no_epg_data')" data-locked="$label('locked')" data-loading="$label('loading1')"
+		data-failed="$label('watch_failed')" data-refresh="$label('refresh')" data-error="$label('error')"
+		data-empty="$label('watch_empty')" data-no-results="$label('watch_noresults')" data-webtv="$label('webtv')"
+		data-playback="$label('playback')" data-secure="$label('watch_secure')"
+		data-live="$label('watch_live')" data-recording="$label('rec_status')" data-stop-error="$label('watch_stop_error')"
+		data-play-error="$label('watch_play_error')" data-no-tuner="$label('no_tuner_free')" data-switch="$label('switch_channel_question')">
+		<section id="viewer" aria-label="$label('playback')">
+			<div id="screen">
+				<video id="hlsPlayer" controls playsinline data-port="$streaming_port" data-hls="$escape($live555_hls_base)" data-auth="$escape($auth)"></video>
+				<div id="idle"><i class="material-icons" aria-hidden="true">live_tv</i>$label('watch_choose')</div>
+				<div id="badge" hidden></div>
+			</div>
+			<div id="summary">
+				<div id="description" aria-live="polite"></div>
+				<div id="buttons">
+					<button id="stop" disabled><i class="material-icons" aria-hidden="true">stop</i>$label('watch_stop')</button>
+					<button id="detailsButton" aria-label="$label('more_details')" title="$label('more_details')" disabled><i class="material-icons" aria-hidden="true">info_outline</i></button>
+					<button id="wide" aria-pressed="false" data-split="$label('watch_split')" data-wide="$label('watch_wide')"><i class="material-icons" aria-hidden="true">aspect_ratio</i><span>$label('watch_wide')</span></button>
+				</div>
+			</div>
+			<div id="timing"></div>
+			<div id="error" role="alert"></div>
+		</section>
+		<aside aria-label="$label('webtv')">
+			<div class="modes">
+				<button id="channels" aria-pressed="true">$label('channels')</button>
+				<button id="recordings" aria-pressed="false">$label('watch_recordings')</button>
+			</div>
+			<div id="filters">
+				<select id="bouquet" aria-label="$label('bouquets')"></select>
+				<select id="folder" aria-label="$label('folders')" hidden></select>
+				<select id="sort" aria-label="$label('sort')" hidden>
+					<option value="dated">$label('watch_newest')</option><option value="date">$label('watch_oldest')</option>
+					<option value="name">$label('name') A–Z</option><option value="named">$label('name') Z–A</option>
+				</select>
+				<button id="find" title="$label('search')" aria-label="$label('search')" aria-expanded="false"><i class="material-icons" aria-hidden="true">search</i></button>
+			</div>
+			<input id="query" type="search" aria-label="$label('search')" placeholder="$label('search')" hidden>
+			<div id="list" aria-live="polite"></div>
+		</aside>
+	</main>
+	<dialog aria-labelledby="heading">
+		<form method="dialog"><button aria-label="$label('close')">×</button></form>
+		<h2 id="heading">$label('playback')</h2>
+		<div id="details"></div>
+		<div id="options">
+			<label><input type="checkbox" id="wzapstream" autocomplete="off">$label('zapbeforestream')</label>
+			<p>$label('watch_zap_hint')</p>
+		</div>
+	</dialog>
+</body>
+</html>
