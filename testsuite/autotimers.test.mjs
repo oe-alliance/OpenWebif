@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {
 	buildEditParams, buildSettingsParams, canonicalServiceRef, defaultAutoTimer,
 	parseAutoTimersXml, parsePreviewXml, parseSettingsXml, parseSimpleXmlResult,
-	summarizeAdvanced, summarizeAutoTimer, summarizeRecording
+	searchTypeOptions, summarizeAdvanced, summarizeAutoTimer, summarizeRecording
 } from '../plugin/public/static/autotimers/autotimers-model.js';
 
 const SAMPLE_XML = `<?xml version="1.0" encoding="UTF-8"?>
@@ -165,4 +165,10 @@ test('Regression: canonicalServiceRef, e2tags fallback, quoted > and /, self-clo
 
 	assert.throws(() => parsePreviewXml('<e2simplexmlresult><e2state>false</e2state><e2statetext>No test</e2statetext></e2simplexmlresult>'), /No test/);
 	assert.throws(() => parseSettingsXml('<e2simplexmlresult><e2state>false</e2state><e2statetext>No plugin</e2statetext></e2simplexmlresult>'), /No plugin/);
+});
+
+test('searchTypeOptions filters by receiver-supported search types when provided', () => {
+	assert.equal(searchTypeOptions().length, 10);
+	const restricted = searchTypeOptions({at_partial_match: 'Teil', at_regex_match: 'Regex'}, ['partial', 'regex', 'custom']);
+	assert.deepEqual(restricted, [['partial', 'Teil'], ['regex', 'Regex'], ['custom', 'custom']]);
 });

@@ -1,17 +1,22 @@
 const FILTER_KEYS = ['title', 'shortdescription', 'description', 'dayofweek', '!title', '!shortdescription', '!description', '!dayofweek'];
 const OPEN_END_UNIX = Math.floor(new Date(2038, 0, 1, 0, 0, 0).getTime() / 1000);
 
-export function searchTypeOptions(t = {}) {
-	return [
+export function searchTypeOptions(t = {}, allowed = null) {
+	const known = [
 		['partial', t.at_partial_match || 'partial title match'],
 		['exact', t.at_exact_match || 'exact title match'],
 		['start', t.at_start_match || 'title starts with'],
+		['end', t.at_end_match || 'title ends with'],
 		['description', t.at_description_match || 'description match'],
 		['shortdesc', t.at_shortdesc_match || 'short description match'],
 		['title_shortdesc', t.at_title_shortdesc_match || 'title or short description match'],
 		['full', t.at_full_match || 'title or description match'],
+		['favoritedesc', t.at_favoritedesc_match || 'favourite desc match'],
 		['regex', t.at_regex_match || 'regex match (experimental)']
 	];
+	if (!Array.isArray(allowed) || !allowed.length) return known;
+	const byKey = new Map(known);
+	return allowed.map(key => [key, byKey.get(key) || t[`at_${key}_match`] || key]);
 }
 
 export function dupModeOptions(t = {}) {

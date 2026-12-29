@@ -12,6 +12,12 @@ let I18N = {};
 try { I18N = JSON.parse($('#at-i18n')?.textContent || '{}'); } catch { I18N = {}; }
 const T = (key, fallback) => I18N[key] || fallback;
 
+let CAPS = {hasVPS: true, hasSeriesPlugin: true, hasTest: true, hasChange: true, showIptv: true, searchTypes: []};
+try {
+	const raw = JSON.parse($('#at-config')?.textContent || '{}');
+	if (raw && typeof raw === 'object') CAPS = {...CAPS, ...raw};
+} catch { /* Keep defaults. */ }
+
 let locale;
 try {
 	const tag = (document.documentElement.lang || '').replace(/_/g, '-');
@@ -23,8 +29,8 @@ const fmtTime = sec => sec > 0 ? new Date(sec * 1000).toLocaleTimeString(locale,
 
 let timers = [], locations = [], allTags = [], allBouquets = [], allChannels = [];
 let selectedId = null, draft = null, dirty = false, filterMode = 'all';
-let openRecording = false, openAdvanced = false, preview = null, busy = false;
-let loadCtrl, noticeTimer, testSeq = 0;
+let openRecording = false, openAdvanced = false, preview = null, busy = false, auxLoaded = false;
+let loadCtrl, noticeTimer, testSeq = 0, activePickerRefresh = null;
 
 function clone(obj) { return JSON.parse(JSON.stringify(obj)); }
 
@@ -62,7 +68,8 @@ function openDialog(title, ...children) {
 	if (!dialog.open) dialog.showModal();
 }
 
-function closeDialog() { $('dialog').close(); }
+function closeDialog() { activePickerRefresh = null; $('dialog').close(); }
+$('dialog').addEventListener('close', () => { activePickerRefresh = null; });
 
 function setDialogFeedback(text, isStatus = false) {
 	const el = $('#feedback');
@@ -230,10 +237,12 @@ async function toggleEnabled(t, next) {
 	busy = true;
 	try {
 		let ok = false, msg = '';
-		try {
-			const res = await fetch(`/autotimer/change?id=${encodeURIComponent(t.id)}&enabled=${next ? '1' : '0'}`, {cache: 'no-store'});
-			if (res.ok) ({ok, message: msg} = parseSimpleXmlResult(await res.text()));
-		} catch { /* Fallback to full edit below. */ }
+		if (CAPS.hasChange) {
+			try {
+				const res = await fetch(`/autotimer/change?id=${encodeURIComponent(t.id)}&enabled=${next ? '1' : '0'}`, {cache: 'no-store'});
+				if (res.ok) ({ok, message: msg} = parseSimpleXmlResult(await res.text()));
+			} catch { /* Fallback to full edit below. */ }
+		}
 		if (!ok) {
 			const xml = await xmlRequest('/autotimer/edit', {method: 'POST', body: buildEditParams({...clone(t), enabled: next})});
 			({ok, message: msg} = parseSimpleXmlResult(xml));
@@ -385,7 +394,7 @@ function openChannelPicker() {
 		const matches = source.filter(x => !q || x.name.toLowerCase().includes(q)).slice(0, 200);
 		box.replaceChildren();
 		if (!matches.length) {
-			box.append(node('p', source.length ? T('at_no_results', 'No results') : `${T('loading', 'loading')} …`, 'empty-state'));
+			box.append(node('p', auxLoaded || source.length ? T('at_no_results', 'No results') : `${T('loading', 'loading')} …`, 'empty-state'));
 			return;
 		}
 		for (const item of matches) {
@@ -399,6 +408,7 @@ function openChannelPicker() {
 		}
 	}
 	filter.oninput = draw;
+	activePickerRefresh = draw;
 	draw();
 	openDialog(T('at_choose_channels', 'Choose channels / bouquets'), wrap);
 	filter.focus();
@@ -560,7 +570,7 @@ function buildSearchSection(heading) {
 	iMatch.oninput = () => { draft.match = iMatch.value; setDirty(true); };
 	const gMatch = node('div', '', 'grid-2 dependent');
 	const cType = node('div'); cType.append(node('label', T('at_search_type', 'Search type'), 'field-label'),
-		makeSelect(searchTypeOptions(I18N), draft.searchType, v => { draft.searchType = v; setDirty(true); }, T('at_search_type', 'Search type')));
+		makeSelect(searchTypeOptions(I18N, CAPS.searchTypes), draft.searchType, v => { draft.searchType = v; setDirty(true); }, T('at_search_type', 'Search type')));
 	const cCase = node('div'); cCase.append(node('label', T('at_search_strictness', 'Search strictness'), 'field-label'),
 		makeSelect([['insensitive', T('at_case_insensitive', 'case-insensitive')], ['sensitive', T('at_case_sensitive', 'case-sensitive')]],
 			draft.searchCase, v => { draft.searchCase = v; setDirty(true); }, T('at_search_strictness', 'Search strictness')));
@@ -673,14 +683,16 @@ function buildRecordingSection() {
 	const sLoc = node('div', '', 'setting');
 	sLoc.append(node('strong', T('at_location', 'Use a custom location')), makeSwitch(draft.locationEnabled, T('at_location', 'Use a custom location'), v => {
 		draft.locationEnabled = v;
-		if (v && !draft.location && locations[0]) draft.location = locations[0];
+		if (v && !draft.location) draft.location = locations[0] || '/media/hdd/movie/';
 		setDirty(true); renderEditor();
 	}));
 	rLoc.append(sLoc);
 	if (draft.locationEnabled) {
 		const locOpts = [...new Set([...locations, draft.location].filter(Boolean))].map(p => [p, p]);
 		const dep = node('div', '', 'dependent');
-		dep.append(makeSelect(locOpts.length ? locOpts : [['/media/hdd/movie/', '/media/hdd/movie/']], draft.location, v => { draft.location = v; setDirty(true); }, T('at_location', 'Use a custom location')));
+		const locSel = makeSelect(locOpts.length ? locOpts : [['/media/hdd/movie/', '/media/hdd/movie/']], draft.location, v => { draft.location = v; setDirty(true); }, T('at_location', 'Use a custom location'));
+		locSel.id = 'atLocationSelect';
+		dep.append(locSel);
 		rLoc.append(dep);
 	}
 	body.append(rLoc);
@@ -700,6 +712,7 @@ function buildRecordingSection() {
 	const tagSel = makeSelect(tagOpts, '', v => {
 		if (v && !draft.tags.includes(v)) { draft.tags.push(v); setDirty(true); renderEditor(); }
 	}, T('at_select_tags', 'select tags'));
+	tagSel.id = 'atTagSelect';
 	const tagInp = node('input'); tagInp.placeholder = T('at_new_tag_hint', 'New tag + Enter'); tagInp.setAttribute('aria-label', T('at_new_tag_hint', 'New tag + Enter'));
 	tagInp.onkeydown = e => {
 		if (e.key === 'Enter' && tagInp.value.trim()) {
@@ -834,19 +847,25 @@ function buildAdvancedSection() {
 	});
 	body.append(rFilt);
 
-	const rVps = node('div', '', 'row');
-	const sVps = node('div', '', 'setting');
-	sVps.append(node('strong', T('at_vps', 'Use VPS')), makeSwitch(draft.vps, T('at_vps', 'Use VPS'), v => { draft.vps = v; setDirty(true); renderEditor(); }));
-	rVps.append(sVps);
-	if (draft.vps) {
-		const sSafe = node('div', '', 'setting dependent');
-		sSafe.append(node('span', T('at_vps_safe', 'VPS safe mode')), makeSwitch(draft.vpsSafeMode, T('at_vps_safe', 'VPS safe mode'), v => { draft.vpsSafeMode = v; setDirty(true); renderEditor(); }));
-		rVps.append(sSafe);
+	if (CAPS.hasVPS || draft.vps || CAPS.hasSeriesPlugin || draft.seriesLabeling) {
+		const rVps = node('div', '', 'row');
+		if (CAPS.hasVPS || draft.vps) {
+			const sVps = node('div', '', 'setting');
+			sVps.append(node('strong', T('at_vps', 'Use VPS')), makeSwitch(draft.vps, T('at_vps', 'Use VPS'), v => { draft.vps = v; setDirty(true); renderEditor(); }));
+			rVps.append(sVps);
+			if (draft.vps) {
+				const sSafe = node('div', '', 'setting dependent');
+				sSafe.append(node('span', T('at_vps_safe', 'VPS safe mode')), makeSwitch(draft.vpsSafeMode, T('at_vps_safe', 'VPS safe mode'), v => { draft.vpsSafeMode = v; setDirty(true); renderEditor(); }));
+				rVps.append(sSafe);
+			}
+		}
+		if (CAPS.hasSeriesPlugin || draft.seriesLabeling) {
+			const sSer = node('div', '', `setting${CAPS.hasVPS || draft.vps ? ' dependent' : ''}`);
+			sSer.append(node('strong', T('at_label_series', 'Label series')), makeSwitch(draft.seriesLabeling, T('at_label_series', 'Label series'), v => { draft.seriesLabeling = v; setDirty(true); renderEditor(); }));
+			rVps.append(sSer);
+		}
+		body.append(rVps);
 	}
-	const sSer = node('div', '', 'setting dependent');
-	sSer.append(node('strong', T('at_label_series', 'Label series')), makeSwitch(draft.seriesLabeling, T('at_label_series', 'Label series'), v => { draft.seriesLabeling = v; setDirty(true); renderEditor(); }));
-	rVps.append(sSer);
-	body.append(rVps);
 
 	fold.append(sum, body);
 	return fold;
@@ -866,13 +885,16 @@ function renderEditor() {
 	if (draft.isNew) badges.append(node('span', T('at_new', 'New'), 'badge'));
 	left.append(heading, badges);
 	const edActions = node('div', '', 'ed-actions');
-	const testBtn = button('', testCurrent);
-	testBtn.disabled = draft.isNew;
-	testBtn.append(icon('play_arrow'), node('span', T('at_preview', 'Preview')));
+	if (CAPS.hasTest) {
+		const testBtn = button('', testCurrent);
+		testBtn.disabled = draft.isNew;
+		testBtn.append(icon('play_arrow'), node('span', T('at_preview', 'Preview')));
+		edActions.append(testBtn);
+	}
 	const moreBtn = button('', openEntryMenu, 'icon-only');
 	moreBtn.setAttribute('aria-label', T('at_more_actions', 'More actions'));
 	moreBtn.append(icon('more_horiz'));
-	edActions.append(testBtn, moreBtn);
+	edActions.append(moreBtn);
 	head.append(left, edActions);
 	frag.append(head);
 
@@ -905,12 +927,32 @@ function renderEditor() {
 	editorEl.replaceChildren(frag);
 }
 
+function syncAuxSelects() {
+	const locSel = editorEl.querySelector('#atLocationSelect');
+	if (locSel && draft) {
+		const opts = [...new Set([...locations, draft.location].filter(Boolean))];
+		if (opts.length) {
+			locSel.replaceChildren(...opts.map(p => new Option(p, p)));
+			locSel.value = draft.location || opts[0];
+		}
+	}
+	const tagSel = editorEl.querySelector('#atTagSelect');
+	if (tagSel && draft) {
+		const opts = [['', T('at_select_tags', 'select tags')], ...allTags.filter(t => !draft.tags.includes(t)).map(t => [t, t])];
+		tagSel.replaceChildren(...opts.map(([v, l]) => new Option(l, v)));
+		tagSel.value = '';
+	}
+	if (activePickerRefresh && $('dialog').open) activePickerRefresh();
+}
+
 async function loadAuxiliary(signal) {
+	const svcParams = {nolastscanned: 1, removenamefromsref: 1};
+	if (CAPS.showIptv === false) svcParams.noiptv = 1;
 	const [locData, tagsData, tvData, radioData] = await Promise.all([
 		apiJson('/api/getlocations', {}, signal).catch(() => ({locations: []})),
 		apiJson('/api/gettags', {}, signal).catch(() => ({tags: []})),
-		apiJson('/api/getallservices', {nolastscanned: 1, removenamefromsref: 1}, signal).catch(() => ({services: []})),
-		apiJson('/api/getallservices', {nolastscanned: 1, removenamefromsref: 1, type: 'radio'}, signal).catch(() => ({services: []}))
+		apiJson('/api/getallservices', svcParams, signal).catch(() => ({services: []})),
+		apiJson('/api/getallservices', {...svcParams, type: 'radio'}, signal).catch(() => ({services: []}))
 	]);
 	if (signal.aborted) return;
 	locations = Array.isArray(locData.locations) ? locData.locations.filter(p => p?.startsWith('/')) : [];
@@ -927,6 +969,8 @@ async function loadAuxiliary(signal) {
 	}
 	allBouquets = [...bqMap.values()];
 	allChannels = [...chMap.values()];
+	auxLoaded = true;
+	syncAuxSelects();
 }
 
 async function reload(preferId = null, preferName = null) {
@@ -987,7 +1031,7 @@ $('#importFile').onchange = () => {
 };
 
 window.addEventListener('keydown', e => {
-	if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 's' && draft) {
+	if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 's' && draft && !$('dialog').open) {
 		e.preventDefault();
 		saveDraft();
 	}

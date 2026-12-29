@@ -131,12 +131,13 @@ class RootController(BaseController):
 		self.withMainTemplate = False
 		request.setHeader("Cache-Control", "no-store")
 		keys = (
-			'all', 'add', 'after_event', 'bouquets', 'cancel', 'channels', 'close', 'delete',
-			'enabled', 'error', 'loading', 'name', 'reload', 'save', 'search', 'settings', 'timers',
+			'all', 'after_event', 'bouquets', 'cancel', 'channels', 'close', 'delete',
+			'error', 'loading', 'name', 'reload', 'save', 'search',
 			'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday',
 			'at_list', 'at_enabled', 'at_text_match', 'at_search_type', 'at_partial_match',
-			'at_exact_match', 'at_start_match', 'at_description_match', 'at_shortdesc_match',
-			'at_title_shortdesc_match', 'at_full_match', 'at_regex_match', 'at_search_strictness',
+			'at_exact_match', 'at_start_match', 'at_end_match', 'at_description_match',
+			'at_shortdesc_match', 'at_title_shortdesc_match', 'at_full_match',
+			'at_favoritedesc_match', 'at_regex_match', 'at_search_strictness',
 			'at_case_sensitive', 'at_case_insensitive', 'at_timer_type', 'at_record', 'at_zap',
 			'at_override_alt', 'at_timespan', 'at_timespan_begin', 'at_timespan_end',
 			'at_datespan', 'at_datespan_from', 'at_datespan_to', 'at_timer_offset',
@@ -149,10 +150,10 @@ class RootController(BaseController):
 			'at_avoid_dup_any_service_rec', 'at_location', 'at_tags', 'at_select_tags',
 			'at_filter', 'at_filter_include', 'at_filter_exclude', 'at_filter_title',
 			'at_filter_short_desc', 'at_filter_desc', 'at_filter_day', 'at_filter_weekend',
-			'at_filter_weekday', 'at_del', 'at_save', 'at_process', 'at_simulate', 'at_settings',
+			'at_filter_weekday', 'at_del', 'at_save', 'at_process', 'at_simulate',
 			'at_delete_autotimer_question', 'at_label_series', 'at_new', 'at_name_hint',
 			'at_text_hint', 'at_add_filters', 'at_remove_filter', 'at_preview', 'at_no_matches',
-			'at_in_minutes', 'at_standalone', 'at_active', 'at_paused', 'at_search_section',
+			'at_in_minutes', 'at_active', 'at_paused', 'at_search_section',
 			'at_channels_section', 'at_recording_section', 'at_advanced_section',
 			'at_all_channels', 'at_all_defaults', 'at_custom_folder', 'at_record_and_zap',
 			'at_choose_channels', 'at_discard', 'at_duplicate', 'at_unsaved', 'at_saved_state',
@@ -168,5 +169,17 @@ class RootController(BaseController):
 			'ats_editor', 'ats_editor_plain', 'ats_editor_wizard',
 		)
 		strings = {k: i18n.tstrings[k] for k in keys if k in i18n.tstrings}
+		search_types = list(globalVars.atSearchTypes.keys()) if globalVars.atSearchTypes else []
+		if config.OpenWebif.autotimer_regex_searchtype.value and "regex" not in search_types:
+			search_types.append("regex")
+		caps = {
+			"hasVPS": bool(globalVars.hasVPS),
+			"hasSeriesPlugin": bool(globalVars.hasSeries),
+			"hasTest": bool(globalVars.hasAutoTimerTest),
+			"hasChange": bool(globalVars.hasAutoTimerChange),
+			"showIptv": bool(config.OpenWebif.webcache.showiptvchannelsinselection.value),
+			"searchTypes": search_types,
+		}
 		i18n_json = json.dumps(strings, ensure_ascii=False).replace("<", "\\u003c")
-		return {"version": OPENWEBIFPACKAGEVERSION, "i18n_json": i18n_json}
+		config_json = json.dumps(caps, ensure_ascii=False).replace("<", "\\u003c")
+		return {"version": OPENWEBIFPACKAGEVERSION, "i18n_json": i18n_json, "config_json": config_json}
