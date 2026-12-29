@@ -86,7 +86,7 @@ def setMobile(ismobile=False):
 
 
 def getViewsPath(file=""):
-	if (comp_config.OpenWebif.webcache.responsive_enabled.value or MOBILEDEVICE) and exists(f"{VIEWS_PATH}/responsive") and not (file.startswith('web/') or file.startswith('/web/')):
+	if (comp_config.OpenWebif.webcache.responsive_enabled.value or MOBILEDEVICE) and exists(f"{VIEWS_PATH}/responsive") and not file.startswith(('web/', '/web/', 'autotimers.')):
 		return f"{VIEWS_PATH}/responsive/{file}"
 	else:
 		return f"{VIEWS_PATH}/{file}"

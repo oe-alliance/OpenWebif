@@ -33,6 +33,10 @@ Read the [OpenWebif documentation](https://oe-alliance.github.io/OpenWebif/).
 
 Browse [OpenWebif API Wiki](https://github.com/oe-alliance/OpenWebif/wiki/OpenWebif-API-documentation).
 
+### Standalone AutoTimers
+
+On receivers with the AutoTimer plugin installed, choose **AutoTimers (standalone)** in Classic or Responsive, or open `/autotimers`. The view pairs a searchable and filterable rule list with a structured editor that keeps common search, channel, and time-window settings visible while folding recording and advanced filter options behind summaries. The existing Classic and Responsive AutoTimer views remain available.
+
 ## Found a Problem / Issue / Bug / Missing Feature?
 First, check whether it's [already been logged](https://github.com/oe-alliance/OpenWebif/issues).
 

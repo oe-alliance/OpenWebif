@@ -1,0 +1,56 @@
+#from html import escape
+#from Plugins.Extensions.OpenWebif.controllers.defaults import STB_LANG
+#from Plugins.Extensions.OpenWebif.controllers.i18n import tstrings
+#def label($key)
+#return escape($tstrings[$key])
+#end def
+<!doctype html>
+<html lang="$escape($STB_LANG.replace('_', '-'))">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>$label('at_list') | OpenWebif</title>
+	<link rel="icon" href="/images/favicon.png">
+	<link rel="stylesheet" href="/css/materialicons.min.css">
+	<link rel="stylesheet" href="/static/autotimers/autotimers.css?v=$escape($version)">
+	<script id="at-i18n" type="application/json">$i18n_json</script>
+	<script type="module" src="/static/autotimers/autotimers.js?v=$escape($version)"></script>
+</head>
+<body>
+	<header>
+		<a class="back" href="/"><i class="material-icons" aria-hidden="true">arrow_back</i><span>OpenWebif</span></a>
+		<span class="title">$label('at_list')</span>
+		<span id="counterBadge" class="count-badge" hidden></span>
+		<div class="head-actions">
+			<button id="parseBtn" type="button" title="$label('at_process')" aria-label="$label('at_process')"><i class="material-icons" aria-hidden="true">sync</i><span>$label('at_process')</span></button>
+			<button id="addBtn" type="button" class="primary"><i class="material-icons" aria-hidden="true">add</i><span>$label('at_new')</span></button>
+			<button id="menuBtn" type="button" class="icon-only" aria-label="$label('at_more_actions')" title="$label('at_more_actions')"><i class="material-icons" aria-hidden="true">more_vert</i></button>
+		</div>
+	</header>
+	<main id="at">
+		<aside aria-label="$label('at_list')">
+			<div class="list-tools">
+				<div class="search-wrap">
+					<i class="material-icons" aria-hidden="true">search</i>
+					<input id="search" type="search" placeholder="$label('search')" aria-label="$label('search')">
+				</div>
+				<div class="modes" role="group" aria-label="$label('at_list')">
+					<button id="filterAll" type="button" aria-pressed="true">$label('all')</button>
+					<button id="filterActive" type="button" aria-pressed="false">$label('at_active')</button>
+					<button id="filterPaused" type="button" aria-pressed="false">$label('at_paused')</button>
+				</div>
+			</div>
+			<div id="list"></div>
+		</aside>
+		<section id="editor" aria-label="$label('at_list')"></section>
+	</main>
+	<input id="importFile" type="file" accept=".tar,.gz,.tgz" hidden>
+	<p id="notice" role="status" aria-live="polite"></p>
+	<dialog>
+		<form method="dialog"><button aria-label="$label('close')">&times;</button></form>
+		<h2 id="heading"></h2>
+		<div id="details"></div>
+		<p id="feedback" role="alert"></p>
+	</dialog>
+</body>
+</html>

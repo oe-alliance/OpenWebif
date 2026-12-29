@@ -148,6 +148,9 @@
 		#else
 			<li><a class="lmc" href="$target_url">$extra["description"]</a></li>
 		#end if
+		#if $target_url == "ajax/at"
+			<li><a href="/autotimers">$tstrings['at_standalone']</a></li>
+		#end if
 	#end for
 </ul>
 #end def

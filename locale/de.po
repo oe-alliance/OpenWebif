@@ -2177,3 +2177,96 @@ msgstr "Benutzerdefinierte Farbe"
 
 msgid "Without auth only local access is allowed!"
 msgstr "Ohne Anmeldung ist nur lokaler Zugriff möglich!"
+
+msgid "AutoTimers (standalone)"
+msgstr "AutoTimer (eigenständig)"
+
+msgid "Active"
+msgstr "Aktiv"
+
+msgid "Paused"
+msgstr "Pausiert"
+
+msgid "Search and matching"
+msgstr "Suche und Erkennung"
+
+msgid "Channels and time window"
+msgstr "Sender und Zeitfenster"
+
+msgid "Recording and destination"
+msgstr "Aufnahme und Ziel"
+
+msgid "Advanced and filters"
+msgstr "Erweitert und Filter"
+
+msgid "All channels"
+msgstr "Alle Sender"
+
+msgid "All defaults"
+msgstr "Alles auf Standard"
+
+msgid "Custom folder"
+msgstr "Eigener Ordner"
+
+msgid "Record and zap"
+msgstr "Aufnehmen + Umschalten"
+
+msgid "Choose channels / bouquets"
+msgstr "Sender / Bouquets wählen"
+
+msgid "Discard"
+msgstr "Verwerfen"
+
+msgid "Duplicate"
+msgstr "Duplizieren"
+
+msgid "Unsaved changes"
+msgstr "Ungespeicherte Änderungen"
+
+msgid "All changes saved"
+msgstr "Alle Änderungen gespeichert"
+
+msgid "Discard unsaved changes?"
+msgstr "Ungespeicherte Änderungen verwerfen?"
+
+msgid "Export backup (.tar)"
+msgstr "Backup exportieren (.tar)"
+
+msgid "Restore backup"
+msgstr "Backup wiederherstellen"
+
+msgid "Restore AutoTimer backup?"
+msgstr "AutoTimer-Backup wiederherstellen?"
+
+msgid "Classic AutoTimer view"
+msgstr "Klassische AutoTimer-Ansicht"
+
+msgid "More actions"
+msgstr "Weitere Aktionen"
+
+msgid "No AutoTimers configured."
+msgstr "Keine AutoTimer vorhanden."
+
+msgid "No results"
+msgstr "Keine Treffer"
+
+msgid "Save the new AutoTimer first."
+msgstr "Bitte den neuen AutoTimer zuerst speichern."
+
+msgid "No text or weekday filters configured."
+msgstr "Keine zusätzlichen Text- oder Wochentagsfilter aktiv."
+
+msgid "New tag + Enter"
+msgstr "Neues Stichwort + Enter"
+
+msgid "Apply"
+msgstr "Übernehmen"
+
+msgid "Use VPS"
+msgstr "VPS nutzen"
+
+msgid "VPS safe mode"
+msgstr "VPS-Sicherheitsmodus"
+
+msgid "Filters"
+msgstr "Filter"

@@ -2904,3 +2904,127 @@ msgstr ""
 #: ../plugin/setup.xml
 msgid "Without auth only local access is allowed!"
 msgstr ""
+
+#: ../plugin/controllers/i18n.py
+msgid "AutoTimers (standalone)"
+msgstr ""
+
+#: ../plugin/controllers/i18n.py
+msgid "Active"
+msgstr ""
+
+#: ../plugin/controllers/i18n.py
+msgid "Paused"
+msgstr ""
+
+#: ../plugin/controllers/i18n.py
+msgid "Search and matching"
+msgstr ""
+
+#: ../plugin/controllers/i18n.py
+msgid "Channels and time window"
+msgstr ""
+
+#: ../plugin/controllers/i18n.py
+msgid "Recording and destination"
+msgstr ""
+
+#: ../plugin/controllers/i18n.py
+msgid "Advanced and filters"
+msgstr ""
+
+#: ../plugin/controllers/i18n.py
+msgid "All channels"
+msgstr ""
+
+#: ../plugin/controllers/i18n.py
+msgid "All defaults"
+msgstr ""
+
+#: ../plugin/controllers/i18n.py
+msgid "Custom folder"
+msgstr ""
+
+#: ../plugin/controllers/i18n.py
+msgid "Record and zap"
+msgstr ""
+
+#: ../plugin/controllers/i18n.py
+msgid "Choose channels / bouquets"
+msgstr ""
+
+#: ../plugin/controllers/i18n.py
+msgid "Discard"
+msgstr ""
+
+#: ../plugin/controllers/i18n.py
+msgid "Duplicate"
+msgstr ""
+
+#: ../plugin/controllers/i18n.py
+msgid "Unsaved changes"
+msgstr ""
+
+#: ../plugin/controllers/i18n.py
+msgid "All changes saved"
+msgstr ""
+
+#: ../plugin/controllers/i18n.py
+msgid "Discard unsaved changes?"
+msgstr ""
+
+#: ../plugin/controllers/i18n.py
+msgid "Export backup (.tar)"
+msgstr ""
+
+#: ../plugin/controllers/i18n.py
+msgid "Restore backup"
+msgstr ""
+
+#: ../plugin/controllers/i18n.py
+msgid "Restore AutoTimer backup?"
+msgstr ""
+
+#: ../plugin/controllers/i18n.py
+msgid "Classic AutoTimer view"
+msgstr ""
+
+#: ../plugin/controllers/i18n.py
+msgid "More actions"
+msgstr ""
+
+#: ../plugin/controllers/i18n.py
+msgid "No AutoTimers configured."
+msgstr ""
+
+#: ../plugin/controllers/i18n.py
+msgid "No results"
+msgstr ""
+
+#: ../plugin/controllers/i18n.py
+msgid "Save the new AutoTimer first."
+msgstr ""
+
+#: ../plugin/controllers/i18n.py
+msgid "No text or weekday filters configured."
+msgstr ""
+
+#: ../plugin/controllers/i18n.py
+msgid "New tag + Enter"
+msgstr ""
+
+#: ../plugin/controllers/i18n.py
+msgid "Apply"
+msgstr ""
+
+#: ../plugin/controllers/i18n.py
+msgid "Use VPS"
+msgstr ""
+
+#: ../plugin/controllers/i18n.py
+msgid "VPS safe mode"
+msgstr ""
+
+#: ../plugin/controllers/i18n.py
+msgid "Filters"
+msgstr ""
