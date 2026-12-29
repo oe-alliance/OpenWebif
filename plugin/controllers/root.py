@@ -42,7 +42,9 @@ from .utilities import toBinary
 
 class CachedFile(static.File):
 	def render(self, request):
-		request.setHeader("Cache-Control", "public, max-age=86400")
+		# The guide's relative imports must update together, even with preserved file timestamps.
+		guide = request.path.startswith(b"/static/guide/")
+		request.setHeader("Cache-Control", "no-store" if guide else "public, max-age=86400")
 		return static.File.render(self, request)
 
 
@@ -113,6 +115,7 @@ class RootController(BaseController):
 
 	def P_guide(self, request):
 		self.withMainTemplate = False
+		request.setHeader("Cache-Control", "no-store")
 		return {}
 
 	# the "pages functions" must be called P_pagename

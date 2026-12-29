@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {schedule, slot, span, decode, playing} from '../plugin/public/static/guide-model.js';
+import {schedule, slot, span, decode, playing} from '../plugin/public/static/guide/guide-model.js';
 
 const channel = (ref, isprotected = '0') => ({servicereference: ref, ismarker: '0', isprotected});
 const event = (sref, begin_timestamp, duration_sec = 1200) => ({sref, begin_timestamp, duration_sec});
