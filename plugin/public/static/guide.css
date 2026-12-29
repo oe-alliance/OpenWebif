@@ -85,7 +85,7 @@ h2 { margin:0 0 16px; font-size:20px }
 	input::placeholder { font-size:14px }
 	.line { font-size:13px }
 	.channel { flex-direction:column; gap:3px; font-size:11px; justify-content:center; text-align:center }
-	.line .event,.channel,.titles>span,.empty { padding:7px 5px }
+	.line>.event,.channel,.titles>span,.empty { padding:7px 5px }
 	.timeline { min-width:724px }
 	#guide { --station:80px }
 	#period { gap:5px; font-size:12px }
