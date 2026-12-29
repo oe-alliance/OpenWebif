@@ -111,6 +111,10 @@ class RootController(BaseController):
 		# we set withMainTemplate here so it's a default for every page
 		self.withMainTemplate = True
 
+	def P_guide(self, request):
+		self.withMainTemplate = False
+		return {}
+
 	# the "pages functions" must be called P_pagename
 	# example http://boxip/index => P_index
 	def P_index(self, request):

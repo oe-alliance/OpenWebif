@@ -1,0 +1,51 @@
+#filter WebSafe
+#from Plugins.Extensions.OpenWebif.controllers.defaults import STB_LANG
+#from Plugins.Extensions.OpenWebif.controllers.i18n import tstrings
+<!doctype html>
+<html lang="$STB_LANG.replace('_', '-')">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>$tstrings['programme_guide'] | OpenWebif</title>
+	<link rel="icon" href="/images/favicon.png">
+	<link rel="stylesheet" href="/static/guide.css">
+	<script type="module" src="/static/guide.js"></script>
+</head>
+<body>
+	<header>
+		<a href="/"><span aria-hidden="true">&larr;</span> OpenWebif</a>
+		<time id="clock"></time>
+	</header>
+	<main>
+		<div class="banner">
+			<time id="date"></time>
+			<h1>$tstrings['programme_guide']</h1>
+		</div>
+		<div class="tools">
+			<select id="bouquet" aria-label="$tstrings['bouquets']"></select>
+			<div class="modes" role="group" aria-label="$tstrings['programme_guide']">
+				<button id="list" aria-pressed="true">$tstrings['now_and_next']</button>
+				<button id="axis" aria-pressed="false">$tstrings['timeline']</button>
+			</div>
+			<input id="search" type="search" placeholder="$tstrings['guide_search']" aria-label="$tstrings['guide_search']" disabled>
+		</div>
+		<div id="period" hidden>
+			<button id="previous" aria-label="$tstrings['previous_three_hours']">&lsaquo;</button>
+			<span id="range"></span>
+			<button id="next" aria-label="$tstrings['next_three_hours']">&rsaquo;</button>
+			<button id="today">$tstrings['now']</button>
+		</div>
+		<div id="message" role="status" data-loading="$tstrings['loading1']" data-error="$tstrings['guide_error']"
+			data-no-bouquets="$tstrings['empty_bouquets']" data-empty="$tstrings['empty_bouquet']" data-no-matches="$tstrings['at_no_matches']"></div>
+		<button id="retry" hidden>$tstrings['refresh']</button>
+		<section id="guide" aria-label="$tstrings['epg']" data-channel="$tstrings['channel']" data-current="$tstrings['now']"
+			data-next="$tstrings['next_event']" data-locked="$tstrings['locked']" data-no-epg="$tstrings['no_epg_data']"></section>
+	</main>
+	<dialog aria-labelledby="heading">
+		<form method="dialog"><button aria-label="$tstrings['close']">&times;</button></form>
+		<h2 id="heading"></h2>
+		<div id="details"></div>
+	</dialog>
+</body>
+</html>
+#end filter

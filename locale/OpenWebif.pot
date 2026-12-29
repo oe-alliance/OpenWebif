@@ -552,6 +552,10 @@ msgstr ""
 msgid "Could not find timer '%s' with given start and end time!"
 msgstr ""
 
+#: ../plugin/controllers/i18n.py:492
+msgid "Could not load the programme guide."
+msgstr ""
+
 #: ../plugin/controllers/i18n.py:452
 msgid "Create bouquet from selection"
 msgstr ""
@@ -1343,6 +1347,10 @@ msgstr ""
 msgid "Next Event"
 msgstr ""
 
+#: ../plugin/controllers/i18n.py:488
+msgid "Next three hours"
+msgstr ""
+
 #: ../plugin/controllers/i18n.py:359 ../plugin/controllers/i18n.py:544
 msgid "No"
 msgstr ""
@@ -1355,6 +1363,10 @@ msgstr ""
 msgid "No Parent Control Setup Pin given!"
 msgstr ""
 
+#: ../plugin/controllers/i18n.py:490
+msgid "No TV bouquets found."
+msgstr ""
+
 #: ../plugin/controllers/models/message.py:50
 msgid "No answer in time"
 msgstr ""
@@ -1365,6 +1377,10 @@ msgstr ""
 
 #: ../plugin/controllers/BouquetEditor.py:65
 msgid "No bouquet name given!"
+msgstr ""
+
+#: ../plugin/controllers/i18n.py:491
+msgid "No channels in this bouquet."
 msgstr ""
 
 #: ../plugin/controllers/BouquetEditor.py:412
@@ -1443,6 +1459,10 @@ msgstr ""
 
 #: ../plugin/controllers/i18n.py:195
 msgid "Now"
+msgstr ""
+
+#: ../plugin/controllers/i18n.py:486
+msgid "Now and next"
 msgstr ""
 
 #: ../plugin/controllers/i18n.py:534
@@ -1598,12 +1618,20 @@ msgstr ""
 msgid "Preview"
 msgstr ""
 
+#: ../plugin/controllers/i18n.py:487
+msgid "Previous three hours"
+msgstr ""
+
 #: ../plugin/controllers/i18n.py:510
 msgid "Primetimes"
 msgstr ""
 
 #: ../plugin/controllers/i18n.py:387
 msgid "Process"
+msgstr ""
+
+#: ../plugin/controllers/i18n.py:485
+msgid "Programme guide"
 msgstr ""
 
 #: ../plugin/controllers/i18n.py:208
@@ -1806,6 +1834,10 @@ msgstr ""
 
 #: ../plugin/controllers/i18n.py:456
 msgid "Search by name, sd / hd / uhd, or provider"
+msgstr ""
+
+#: ../plugin/controllers/i18n.py:489
+msgid "Search channels and programmes"
 msgstr ""
 
 #: ../plugin/controllers/i18n.py:326

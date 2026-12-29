@@ -426,6 +426,9 @@ msgstr "Timer '%s' konnte nicht zugefügt werden!"
 msgid "Could not find timer '%s' with given start and end time!"
 msgstr "Timer '%s' mit angegebener Start-/Endzeit nicht gefunden!"
 
+msgid "Could not load the programme guide."
+msgstr "Die Programmübersicht konnte nicht geladen werden."
+
 msgid "Create bouquet from selection"
 msgstr "Anbieter als neues Bouquet hinzufügen"
 
@@ -1014,6 +1017,9 @@ msgstr "Neuer Name"
 msgid "Next Event"
 msgstr "Nächste Sendung"
 
+msgid "Next three hours"
+msgstr "Drei Stunden später"
+
 msgid "No"
 msgstr "Nein"
 
@@ -1023,6 +1029,9 @@ msgstr "keine EPG Daten verfügbar"
 msgid "No Parent Control Setup Pin given!"
 msgstr "Keine PIN im Jugendschutz eingegeben!"
 
+msgid "No TV bouquets found."
+msgstr "Keine TV-Bouquets gefunden."
+
 msgid "No answer in time"
 msgstr "Keine rechtzeitige Antwort"
 
@@ -1031,6 +1040,9 @@ msgstr "Kein Bouquet angegeben!"
 
 msgid "No bouquet name given!"
 msgstr "Kein Bouquet Name eingegeben!"
+
+msgid "No channels in this bouquet."
+msgstr "Keine Sender in diesem Bouquet."
 
 msgid "No current service given!"
 msgstr "Kein aktueller Service angegeben!"
@@ -1088,6 +1100,9 @@ msgstr "November"
 
 msgid "Now"
 msgstr "Jetzt"
+
+msgid "Now and next"
+msgstr "Jetzt und danach"
 
 msgid "Now/Next Columns"
 msgstr "Jetzt/Später Spalten"
@@ -1205,11 +1220,17 @@ msgstr "PowerTimer-Funktion nicht verfügbar"
 msgid "Preview"
 msgstr "Vorschau"
 
+msgid "Previous three hours"
+msgstr "Drei Stunden früher"
+
 msgid "Primetimes"
 msgstr "Hauptzeit"
 
 msgid "Process"
 msgstr "Parsen"
+
+msgid "Programme guide"
+msgstr "Programmübersicht"
 
 msgid "Provider"
 msgstr "Anbieter"
@@ -1361,6 +1382,9 @@ msgstr "Zeitschrift"
 
 msgid "Search by name, sd / hd / uhd, or provider"
 msgstr "Suchen Sie nach Name, SD/HD/UHD oder Anbieter"
+
+msgid "Search channels and programmes"
+msgstr "Sender oder Sendung"
 
 #, fuzzy
 msgid "Search strictness"

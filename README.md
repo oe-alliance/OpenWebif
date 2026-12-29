@@ -28,6 +28,10 @@ All box and remote control images are no longer part of OpenWebif.
 ## Usage
 To find out how to access it from your browser, go to OpenWebif's configuration via your receiver's Plugins page. You'll see the `http...` address to use at the bottom.
 
+### Programme guide
+
+Open **Programme guide** from the Classic or Responsive menu, or go directly to `/guide`. Choose a TV bouquet and search by channel or programme. **Now and next** shows two programmes per channel. **Timeline** covers three hours at a time. Select a programme to read its description. The guide uses the browser's local time and never changes the tuned channel.
+
 ## Documentation
 Read the [OpenWebif documentation](https://oe-alliance.github.io/OpenWebif/).
 
