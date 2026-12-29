@@ -66,7 +66,7 @@ const folder = path => path.replace(/\/+$/, '') + '/';
 const recorded = new Intl.DateTimeFormat(locale, {dateStyle: 'medium', timeStyle: 'short'});
 
 function movieFolders(data, folders) {
-	if (!data.directory?.startsWith('/') || !Array.isArray(data.movies)) throw Error();
+	if (!data?.directory?.startsWith('/') || !Array.isArray(data.movies)) return '';
 	const current = folder(data.directory);
 	folders.add(current);
 	for (const name of data.bookmarks || []) {
@@ -231,16 +231,19 @@ async function load() {
 	query.disabled = sort.disabled = true;
 	try {
 		if (movies) {
+			const requested = directory.value;
 			const [data, locations] = await Promise.all([
-				get('/api/movielist', directory.value ? {dirname:directory.value} : {}),
+				get('/api/movielist', requested ? {dirname:requested} : {}).catch(() => null),
 				folders.size ? [] : get('/api/getlocations').then(data => data.locations || []).catch(() => [])
 			]);
 			if (signal.aborted) return;
 			for (const path of locations) if (path?.startsWith('/')) folders.add(folder(path));
 			const current = movieFolders(data, folders);
-			records = data.movies;
+			// Keep other locations selectable even if the recording drive is offline.
 			directory.replaceChildren(...Array.from(folders, path => new Option(path, path)));
-			directory.value = current;
+			directory.value = current || requested;
+			if (!current) throw Error();
+			records = data.movies;
 		} else {
 			if (!bouquet.length) {
 				const data = await get('/api/bouquets', {stype:'tv'});
