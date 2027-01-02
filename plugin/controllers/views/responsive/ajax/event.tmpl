@@ -8,6 +8,8 @@
 #set $channelQuoteEscaped = $channel.replace("&#x27;", "\\'")
 #set $title = $event.title.replace("'", "\\'")
 #set $sref = quote($event.sref, safe=' ~@#$()*!+=:;,.?/\'')
+#set $atTitle = quote($event.title, safe='')
+#set $atSref = quote($event.sref, safe='')
 #set $sRefQuoteEscaped = $sref.replace("'", "\\'")
 #set $endTime = $int($event.begin + $event.duration)
 #set $metadata = $dumps({ 'sref': quote($event.sref), 'id': $event.id, 'begin': $event.begin, 'end': $int($event.begin + $event.duration) }, indent=None, separators=(",", ":"))
@@ -134,7 +136,7 @@
 #end if
 
 #if $at
-		<button onclick='location.href="#/at/new?name=$title&match=$title&timespanFrom=$event.begin_str&timespanTo=$event.end&sref=$sref";' class="link--not-skinned" title="$tstrings['add_autotimer']" data-dismiss="modal">
+		<button onclick='location.href="#/at/new?name=$atTitle&match=$atTitle&timespanFrom=$event.begin_str&timespanTo=$event.end&sref=$atSref";' class="link--not-skinned" title="$tstrings['add_autotimer']" data-dismiss="modal">
 			<i class="material-icons material-icons-centered">av_timer</i>
 		</button>
 #end if

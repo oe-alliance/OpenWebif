@@ -380,7 +380,7 @@
         let collatedLocations = [];
         let collatedTags = [];
 
-        self.getAll().then((jsonResponse) => {
+        return self.getAll().then((jsonResponse) => {
           jsonResponse.forEach((atItem, index) => {
             atItem = new AutoTimer(atItem);
 
@@ -669,7 +669,7 @@
         }
       },
 
-      createEntry: () => self.populateForm(),
+      createEntry: () => self.populateForm({ enabled: 'yes' }),
 
       renameEntry: (atId = -1, currentName, newName = '') => {
         const doRenameRequest = async (atId, newName) => {
@@ -1005,22 +1005,24 @@
         self.allTags = [];
         self.autoTimerChoices = owif.gui.preparedChoices();
 
+        // the form relies on the handlers, tags, locations and entries being ready
+        self.initEventHandlers();
+        await self.populateList();
+
         const hash = window.location.hash;
-        if (hash.startsWith('/#/at/new')) {
+        if (hash.startsWith('#/at/new')) {
           const searchParams = new URLSearchParams(hash.split('?')[1] || '');
           const data = Object.fromEntries(searchParams);
           data['timespanFrom'] && (data['timespanFrom'] = getAdjustedTimeString(data['timespanFrom'], { hours: -1 }));
           data['timespanTo'] && (data['timespanTo'] = getAdjustedTimeString(data['timespanTo'], { hours: 1 }));
           data['sref'] && (data['e2service'] = { e2servicereference: data['sref'] });
+          delete data['sref'];
+          data['enabled'] = 'yes';
           self.populateForm(data);
-        } else if (hash.startsWith('/#/at/edit')) {
+        } else if (hash.startsWith('#/at/edit')) {
           const searchParams = new URLSearchParams(hash.split('?')[1] || '');
           self.editEntry(searchParams.get('id'));
-        } else {
-          self.populateList();
         }
-
-        self.initEventHandlers(self);
       },
     };
   };
